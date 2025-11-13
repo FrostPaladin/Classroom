@@ -1,0 +1,15 @@
+C:\Users\79779\source\repos\Business Logic\bin\Debug\net8.0\Business Logic.deps.json
+C:\Users\79779\source\repos\Business Logic\bin\Debug\net8.0\Business Logic.dll
+C:\Users\79779\source\repos\Business Logic\bin\Debug\net8.0\Business Logic.pdb
+C:\Users\79779\source\repos\Business Logic\obj\Debug\net8.0\Business Logic.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\79779\source\repos\Business Logic\obj\Debug\net8.0\Business Logic.AssemblyInfoInputs.cache
+C:\Users\79779\source\repos\Business Logic\obj\Debug\net8.0\Business Logic.AssemblyInfo.cs
+C:\Users\79779\source\repos\Business Logic\obj\Debug\net8.0\Business Logic.csproj.CoreCompileInputs.cache
+C:\Users\79779\source\repos\Business Logic\obj\Debug\net8.0\Business Logic.dll
+C:\Users\79779\source\repos\Business Logic\obj\Debug\net8.0\refint\Business Logic.dll
+C:\Users\79779\source\repos\Business Logic\obj\Debug\net8.0\Business Logic.pdb
+C:\Users\79779\source\repos\Business Logic\obj\Debug\net8.0\ref\Business Logic.dll
+C:\Users\79779\source\repos\Business Logic\bin\Debug\net8.0\DataAccess.dll
+C:\Users\79779\source\repos\Business Logic\bin\Debug\net8.0\DataAccess.pdb
+C:\Users\79779\source\repos\Business Logic\obj\Debug\net8.0\Business Logic.csproj.AssemblyReference.cache
+C:\Users\79779\source\repos\Business Logic\obj\Debug\net8.0\Business.31A8D8CC.Up2Date
