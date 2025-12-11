@@ -1,99 +1,145 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\79779\\source\\repos\\Classroom\\",
+  "WorkspaceRootPath": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|c:\\users\\79779\\source\\repos\\domain\\models\\clasroomcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\classroom\\controllers\\submissioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|solutionrelative:controllers\\submissioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BB2D4814-BEC1-4F51-A242-A27154C34416}|..\\DataAccess\\DataAccess.csproj|c:\\users\\79779\\source\\repos\\dataaccess\\dataaccess.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+      "AbsoluteMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\classroom\\controllers\\gradecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|solutionrelative:controllers\\gradecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|c:\\users\\79779\\source\\repos\\classroom\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\classroom\\controllers\\enrollmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|solutionrelative:controllers\\enrollmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|c:\\users\\79779\\source\\repos\\domain\\interfaces\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{BB2D4814-BEC1-4F51-A242-A27154C34416}|..\\DataAccess\\DataAccess.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\dataaccess\\repositories\\courserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|c:\\users\\79779\\source\\repos\\domain\\interfaces\\iuserservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\domain\\models\\course.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|c:\\users\\79779\\source\\repos\\domain\\interfaces\\irepositorywrapper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\classroom\\controllers\\coursecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|solutionrelative:controllers\\coursecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|c:\\users\\79779\\source\\repos\\domain\\interfaces\\irepositorybase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\classroom\\contracts\\user\\createuserrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|solutionrelative:contracts\\user\\createuserrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|c:\\users\\79779\\source\\repos\\domain\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\classroom\\controllers\\assignmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|solutionrelative:controllers\\assignmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|c:\\users\\79779\\source\\repos\\domain\\models\\submission.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|c:\\users\\79779\\source\\repos\\domain\\models\\notification.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|c:\\users\\79779\\source\\repos\\domain\\models\\grade.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|c:\\users\\79779\\source\\repos\\domain\\models\\coursetopic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|c:\\users\\79779\\source\\repos\\domain\\models\\courseenrollment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|c:\\users\\79779\\source\\repos\\domain\\models\\coursematerial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|c:\\users\\79779\\source\\repos\\domain\\models\\course.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|c:\\users\\79779\\source\\repos\\domain\\models\\calendarevent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|c:\\users\\79779\\source\\repos\\domain\\models\\assignmentcomment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|c:\\users\\79779\\source\\repos\\domain\\models\\assignment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|c:\\users\\79779\\source\\repos\\domain\\models\\announcementcomment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|c:\\users\\79779\\source\\repos\\domain\\models\\announcement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|c:\\users\\79779\\source\\repos\\classroom\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|c:\\users\\79779\\source\\repos\\classroom\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\classroom\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|solutionrelative:controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{781AC36F-CAC0-426A-A4C3-CB515FA84E22}|..\\Business Logic\\Business Logic.csproj|c:\\users\\79779\\source\\repos\\business logic\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\classroom\\contracts\\user\\getuserresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|solutionrelative:contracts\\user\\getuserresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BB2D4814-BEC1-4F51-A242-A27154C34416}|..\\DataAccess\\DataAccess.csproj|c:\\users\\79779\\source\\repos\\dataaccess\\wrapper\\repositorywrapper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\classroom\\contracts\\user\\getalluserresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|solutionrelative:contracts\\user\\getalluserresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BB2D4814-BEC1-4F51-A242-A27154C34416}|..\\DataAccess\\DataAccess.csproj|c:\\users\\79779\\source\\repos\\dataaccess\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{781AC36F-CAC0-426A-A4C3-CB515FA84E22}|..\\Business Logic\\Business Logic.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\business logic\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BB2D4814-BEC1-4F51-A242-A27154C34416}|..\\DataAccess\\DataAccess.csproj|c:\\users\\79779\\source\\repos\\dataaccess\\repositories\\repositorybase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{781AC36F-CAC0-426A-A4C3-CB515FA84E22}|..\\Business Logic\\Business Logic.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\business logic\\services\\gradeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{781AC36F-CAC0-426A-A4C3-CB515FA84E22}|..\\Business Logic\\Business Logic.csproj|c:\\users\\79779\\source\\repos\\business logic\\business logic.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\domain\\interfaces\\igradeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BB2D4814-BEC1-4F51-A242-A27154C34416}|..\\DataAccess\\DataAccess.csproj|c:\\users\\79779\\source\\repos\\dataaccess\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\classroom\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{781AC36F-CAC0-426A-A4C3-CB515FA84E22}|..\\Business Logic\\Business Logic.csproj|c:\\users\\79779\\source\\repos\\business logic\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\classroom\\contracts\\grade\\graderequests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|solutionrelative:contracts\\grade\\graderequests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|c:\\users\\79779\\source\\repos\\domain\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\domain\\models\\submission.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\domain\\models\\assignment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\domain\\interfaces\\igraderepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB2D4814-BEC1-4F51-A242-A27154C34416}|..\\DataAccess\\DataAccess.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\dataaccess\\wrapper\\repositorywrapper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{781AC36F-CAC0-426A-A4C3-CB515FA84E22}|..\\Business Logic\\Business Logic.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\business logic\\services\\assignmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{781AC36F-CAC0-426A-A4C3-CB515FA84E22}|..\\Business Logic\\Business Logic.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\business logic\\services\\courseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\domain\\interfaces\\icourseenrollmentrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\classroom\\contracts\\enrollment\\enrollmentrequests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|solutionrelative:contracts\\enrollment\\enrollmentrequests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\classroom\\contracts\\submission\\createsubmissionrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|solutionrelative:contracts\\submission\\createsubmissionrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\classroom\\contracts\\assignment\\createassignmentrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|solutionrelative:contracts\\assignment\\createassignmentrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\classroom\\contracts\\course\\createcourserequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|solutionrelative:contracts\\course\\createcourserequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB2D4814-BEC1-4F51-A242-A27154C34416}|..\\DataAccess\\DataAccess.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\dataaccess\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB2D4814-BEC1-4F51-A242-A27154C34416}|..\\DataAccess\\DataAccess.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\dataaccess\\repositories\\assignmentrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB2D4814-BEC1-4F51-A242-A27154C34416}|..\\DataAccess\\DataAccess.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\dataaccess\\repositories\\courseenrollmentrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB2D4814-BEC1-4F51-A242-A27154C34416}|..\\DataAccess\\DataAccess.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\dataaccess\\repositories\\graderepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB2D4814-BEC1-4F51-A242-A27154C34416}|..\\DataAccess\\DataAccess.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\dataaccess\\repositories\\submissionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB2D4814-BEC1-4F51-A242-A27154C34416}|..\\DataAccess\\DataAccess.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\dataaccess\\repositories\\repositorybase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\domain\\interfaces\\irepositorywrapper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\domain\\interfaces\\iassignmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\domain\\interfaces\\isubmissionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\domain\\interfaces\\irepositorybase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\domain\\interfaces\\icourserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\domain\\interfaces\\icourseservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{788A5837-BE2F-4D75-9789-AE1F97A38E34}|..\\Domain\\Domain.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\domain\\interfaces\\iassignmentrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|g:\\base folder\\stuff\\progstuff\\github\\classroom\\classroom\\classroom.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{32BEE420-8716-4DD3-8B1D-8520CA7B98CE}|Classroom.csproj|solutionrelative:classroom.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     }
   ],
   "DocumentGroupContainers": [
@@ -103,396 +149,539 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 12,
+          "SelectedChildIndex": 11,
           "Children": [
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "IUserService.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Domain\\Interfaces\\IUserService.cs",
-              "RelativeDocumentMoniker": "..\\Domain\\Interfaces\\IUserService.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Domain\\Interfaces\\IUserService.cs",
-              "RelativeToolTip": "..\\Domain\\Interfaces\\IUserService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-02T11:41:13.909Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "IUserRepository.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Domain\\Interfaces\\IUserRepository.cs",
-              "RelativeDocumentMoniker": "..\\Domain\\Interfaces\\IUserRepository.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Domain\\Interfaces\\IUserRepository.cs",
-              "RelativeToolTip": "..\\Domain\\Interfaces\\IUserRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-02T11:41:06.492Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "IRepositoryWrapper.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Domain\\Interfaces\\IRepositoryWrapper.cs",
-              "RelativeDocumentMoniker": "..\\Domain\\Interfaces\\IRepositoryWrapper.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Domain\\Interfaces\\IRepositoryWrapper.cs",
-              "RelativeToolTip": "..\\Domain\\Interfaces\\IRepositoryWrapper.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-02T11:41:03.494Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "IRepositoryBase.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Domain\\Interfaces\\IRepositoryBase.cs",
-              "RelativeDocumentMoniker": "..\\Domain\\Interfaces\\IRepositoryBase.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Domain\\Interfaces\\IRepositoryBase.cs",
-              "RelativeToolTip": "..\\Domain\\Interfaces\\IRepositoryBase.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-02T11:40:57.761Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "User.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\User.cs",
-              "RelativeDocumentMoniker": "..\\Domain\\Models\\User.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\User.cs",
-              "RelativeToolTip": "..\\Domain\\Models\\User.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-02T11:40:50.734Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "Submission.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\Submission.cs",
-              "RelativeDocumentMoniker": "..\\Domain\\Models\\Submission.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\Submission.cs",
-              "RelativeToolTip": "..\\Domain\\Models\\Submission.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-02T11:40:48.316Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "Notification.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\Notification.cs",
-              "RelativeDocumentMoniker": "..\\Domain\\Models\\Notification.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\Notification.cs",
-              "RelativeToolTip": "..\\Domain\\Models\\Notification.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-02T11:40:45.872Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "Grade.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\Grade.cs",
-              "RelativeDocumentMoniker": "..\\Domain\\Models\\Grade.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\Grade.cs",
-              "RelativeToolTip": "..\\Domain\\Models\\Grade.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-02T11:40:43.251Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "CourseTopic.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\CourseTopic.cs",
-              "RelativeDocumentMoniker": "..\\Domain\\Models\\CourseTopic.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\CourseTopic.cs",
-              "RelativeToolTip": "..\\Domain\\Models\\CourseTopic.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-02T11:40:40.91Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "CourseMaterial.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\CourseMaterial.cs",
-              "RelativeDocumentMoniker": "..\\Domain\\Models\\CourseMaterial.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\CourseMaterial.cs",
-              "RelativeToolTip": "..\\Domain\\Models\\CourseMaterial.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-02T11:40:31.266Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "CourseEnrollment.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\CourseEnrollment.cs",
-              "RelativeDocumentMoniker": "..\\Domain\\Models\\CourseEnrollment.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\CourseEnrollment.cs",
-              "RelativeToolTip": "..\\Domain\\Models\\CourseEnrollment.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-02T11:40:20.729Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
               "Title": "Course.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\Course.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Models\\Course.cs",
               "RelativeDocumentMoniker": "..\\Domain\\Models\\Course.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\Course.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Models\\Course.cs",
               "RelativeToolTip": "..\\Domain\\Models\\Course.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAQAAAAAAAAAA==",
+              "ViewState": "AgIAABIAAAAAAAAAAAAmwBkAAAAzAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-02T11:40:06.44Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "ClasroomContext.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\ClasroomContext.cs",
-              "RelativeDocumentMoniker": "..\\Domain\\Models\\ClasroomContext.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\ClasroomContext.cs*",
-              "RelativeToolTip": "..\\Domain\\Models\\ClasroomContext.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-02T11:40:03.083Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "CalendarEvent.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\CalendarEvent.cs",
-              "RelativeDocumentMoniker": "..\\Domain\\Models\\CalendarEvent.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\CalendarEvent.cs",
-              "RelativeToolTip": "..\\Domain\\Models\\CalendarEvent.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-02T11:39:59.889Z",
+              "WhenOpened": "2025-12-11T15:23:50.873Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 16,
-              "Title": "AssignmentComment.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\AssignmentComment.cs",
-              "RelativeDocumentMoniker": "..\\Domain\\Models\\AssignmentComment.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\AssignmentComment.cs",
-              "RelativeToolTip": "..\\Domain\\Models\\AssignmentComment.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAQAAAAAAAAAA==",
+              "Title": "Submission.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Models\\Submission.cs",
+              "RelativeDocumentMoniker": "..\\Domain\\Models\\Submission.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Models\\Submission.cs",
+              "RelativeToolTip": "..\\Domain\\Models\\Submission.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAA1wAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-02T11:39:57.542Z",
+              "WhenOpened": "2025-12-11T14:48:34.421Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "IGradeService.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Interfaces\\IGradeService.cs",
+              "RelativeDocumentMoniker": "..\\Domain\\Interfaces\\IGradeService.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Interfaces\\IGradeService.cs",
+              "RelativeToolTip": "..\\Domain\\Interfaces\\IGradeService.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAgwBEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T14:41:49.059Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "GradeService.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Business Logic\\Services\\GradeService.cs",
+              "RelativeDocumentMoniker": "..\\Business Logic\\Services\\GradeService.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Business Logic\\Services\\GradeService.cs",
+              "RelativeToolTip": "..\\Business Logic\\Services\\GradeService.cs",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAiwIAAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T14:41:06.948Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "GradeRequests.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Contracts\\Grade\\GradeRequests.cs",
+              "RelativeDocumentMoniker": "Contracts\\Grade\\GradeRequests.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Contracts\\Grade\\GradeRequests.cs",
+              "RelativeToolTip": "Contracts\\Grade\\GradeRequests.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAiwB8AAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T14:35:59.403Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "EnrollmentRequests.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Contracts\\Enrollment\\EnrollmentRequests.cs",
+              "RelativeDocumentMoniker": "Contracts\\Enrollment\\EnrollmentRequests.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Contracts\\Enrollment\\EnrollmentRequests.cs",
+              "RelativeToolTip": "Contracts\\Enrollment\\EnrollmentRequests.cs",
+              "ViewState": "AgIAACUAAAAAAAAAAAAIwCkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T14:35:33.618Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "CreateSubmissionRequest.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Contracts\\Submission\\CreateSubmissionRequest.cs",
+              "RelativeDocumentMoniker": "Contracts\\Submission\\CreateSubmissionRequest.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Contracts\\Submission\\CreateSubmissionRequest.cs",
+              "RelativeToolTip": "Contracts\\Submission\\CreateSubmissionRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T14:32:06.125Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "CreateAssignmentRequest.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Contracts\\Assignment\\CreateAssignmentRequest.cs",
+              "RelativeDocumentMoniker": "Contracts\\Assignment\\CreateAssignmentRequest.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Contracts\\Assignment\\CreateAssignmentRequest.cs",
+              "RelativeToolTip": "Contracts\\Assignment\\CreateAssignmentRequest.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAA3wCAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T14:31:39.415Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "CreateCourseRequest.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Contracts\\Course\\CreateCourseRequest.cs",
+              "RelativeDocumentMoniker": "Contracts\\Course\\CreateCourseRequest.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Contracts\\Course\\CreateCourseRequest.cs",
+              "RelativeToolTip": "Contracts\\Course\\CreateCourseRequest.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAA7wAsAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T14:28:37.724Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "EnrollmentController.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Controllers\\EnrollmentController.cs",
+              "RelativeDocumentMoniker": "Controllers\\EnrollmentController.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Controllers\\EnrollmentController.cs",
+              "RelativeToolTip": "Controllers\\EnrollmentController.cs",
+              "ViewState": "AgIAAOoBAAAAAAAAAAAxwPwBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T14:26:22.052Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GradeController.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Controllers\\GradeController.cs",
+              "RelativeDocumentMoniker": "Controllers\\GradeController.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Controllers\\GradeController.cs",
+              "RelativeToolTip": "Controllers\\GradeController.cs",
+              "ViewState": "AgIAANwBAAAAAAAAAAAQwO4BAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T14:26:13.395Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "SubmissionController.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Controllers\\SubmissionController.cs",
+              "RelativeDocumentMoniker": "Controllers\\SubmissionController.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Controllers\\SubmissionController.cs",
+              "RelativeToolTip": "Controllers\\SubmissionController.cs",
+              "ViewState": "AgIAAGABAAAAAAAAAAAUwHIBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T14:26:04.844Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AssignmentController.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Controllers\\AssignmentController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AssignmentController.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Controllers\\AssignmentController.cs",
+              "RelativeToolTip": "Controllers\\AssignmentController.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAACQCAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T14:25:53.956Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CourseController.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Controllers\\CourseController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CourseController.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Controllers\\CourseController.cs",
+              "RelativeToolTip": "Controllers\\CourseController.cs",
+              "ViewState": "AgIAAEkBAAAAAAAAAAAlwFMBAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T14:25:41.341Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 17,
               "Title": "Assignment.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\Assignment.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Models\\Assignment.cs",
               "RelativeDocumentMoniker": "..\\Domain\\Models\\Assignment.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\Assignment.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Models\\Assignment.cs",
               "RelativeToolTip": "..\\Domain\\Models\\Assignment.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAQAAAAAAAAAA==",
+              "ViewState": "AgIAABsAAAAAAAAAAAAkwB0AAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-02T11:39:54.44Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "AnnouncementComment.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\AnnouncementComment.cs",
-              "RelativeDocumentMoniker": "..\\Domain\\Models\\AnnouncementComment.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\AnnouncementComment.cs",
-              "RelativeToolTip": "..\\Domain\\Models\\AnnouncementComment.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-02T11:39:52.39Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "Announcement.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\Announcement.cs",
-              "RelativeDocumentMoniker": "..\\Domain\\Models\\Announcement.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Domain\\Models\\Announcement.cs",
-              "RelativeToolTip": "..\\Domain\\Models\\Announcement.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-02T11:39:42.484Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Classroom\\appsettings.json",
-              "RelativeDocumentMoniker": "appsettings.json",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Classroom\\appsettings.json",
-              "RelativeToolTip": "appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-09-28T13:53:40.117Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Classroom\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Classroom\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAkAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-28T13:49:40.741Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "UserController.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Classroom\\Controllers\\UserController.cs",
-              "RelativeDocumentMoniker": "Controllers\\UserController.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Classroom\\Controllers\\UserController.cs",
-              "RelativeToolTip": "Controllers\\UserController.cs",
-              "ViewState": "AgIAAC4AAAAAAAAAAIBJwAAAAAAgAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-28T13:47:14.49Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "UserService.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Business Logic\\Services\\UserService.cs",
-              "RelativeDocumentMoniker": "..\\Business Logic\\Services\\UserService.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Business Logic\\Services\\UserService.cs",
-              "RelativeToolTip": "..\\Business Logic\\Services\\UserService.cs",
-              "ViewState": "AgIAADEAAAAAAAAAAAAcwAoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-28T13:39:14.227Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 24,
-              "Title": "UserRepository.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\DataAccess\\Repositories\\UserRepository.cs",
-              "RelativeDocumentMoniker": "..\\DataAccess\\Repositories\\UserRepository.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\DataAccess\\Repositories\\UserRepository.cs",
-              "RelativeToolTip": "..\\DataAccess\\Repositories\\UserRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-28T13:05:57.41Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 26,
-              "Title": "Business Logic.csproj",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Business Logic\\Business Logic.csproj",
-              "RelativeDocumentMoniker": "..\\Business Logic\\Business Logic.csproj",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Business Logic\\Business Logic.csproj",
-              "RelativeToolTip": "..\\Business Logic\\Business Logic.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2025-09-28T13:03:15.441Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 23,
-              "Title": "RepositoryWrapper.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\DataAccess\\Wrapper\\RepositoryWrapper.cs",
-              "RelativeDocumentMoniker": "..\\DataAccess\\Wrapper\\RepositoryWrapper.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\DataAccess\\Wrapper\\RepositoryWrapper.cs",
-              "RelativeToolTip": "..\\DataAccess\\Wrapper\\RepositoryWrapper.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAIBJwAwAAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-28T13:01:11.779Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 25,
-              "Title": "RepositoryBase.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\DataAccess\\Repositories\\RepositoryBase.cs",
-              "RelativeDocumentMoniker": "..\\DataAccess\\Repositories\\RepositoryBase.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\DataAccess\\Repositories\\RepositoryBase.cs",
-              "RelativeToolTip": "..\\DataAccess\\Repositories\\RepositoryBase.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAIBJwBAAAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-28T12:55:28.121Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "DataAccess.csproj",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\DataAccess\\DataAccess.csproj",
-              "RelativeDocumentMoniker": "..\\DataAccess\\DataAccess.csproj",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\DataAccess\\DataAccess.csproj",
-              "RelativeToolTip": "..\\DataAccess\\DataAccess.csproj",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2025-09-28T12:36:03.788Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 28,
-              "Title": "Class1.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Business Logic\\Class1.cs",
-              "RelativeDocumentMoniker": "..\\Business Logic\\Class1.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Business Logic\\Class1.cs",
-              "RelativeToolTip": "..\\Business Logic\\Class1.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-28T12:35:55.458Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 29,
-              "Title": "Class1.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\Domain\\Class1.cs",
-              "RelativeDocumentMoniker": "..\\Domain\\Class1.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\Domain\\Class1.cs",
-              "RelativeToolTip": "..\\Domain\\Class1.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-28T12:35:44.722Z",
+              "WhenOpened": "2025-12-11T14:19:40.299Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 27,
-              "Title": "Class1.cs",
-              "DocumentMoniker": "C:\\Users\\79779\\source\\repos\\DataAccess\\Class1.cs",
-              "RelativeDocumentMoniker": "..\\DataAccess\\Class1.cs",
-              "ToolTip": "C:\\Users\\79779\\source\\repos\\DataAccess\\Class1.cs",
-              "RelativeToolTip": "..\\DataAccess\\Class1.cs",
+              "Title": "UserRepository.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\DataAccess\\Repositories\\UserRepository.cs",
+              "RelativeDocumentMoniker": "..\\DataAccess\\Repositories\\UserRepository.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\DataAccess\\Repositories\\UserRepository.cs",
+              "RelativeToolTip": "..\\DataAccess\\Repositories\\UserRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T14:14:54.975Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "CourseEnrollmentRepository.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\DataAccess\\Repositories\\CourseEnrollmentRepository.cs",
+              "RelativeDocumentMoniker": "..\\DataAccess\\Repositories\\CourseEnrollmentRepository.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\DataAccess\\Repositories\\CourseEnrollmentRepository.cs",
+              "RelativeToolTip": "..\\DataAccess\\Repositories\\CourseEnrollmentRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T14:14:07.679Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "GradeRepository.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\DataAccess\\Repositories\\GradeRepository.cs",
+              "RelativeDocumentMoniker": "..\\DataAccess\\Repositories\\GradeRepository.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\DataAccess\\Repositories\\GradeRepository.cs",
+              "RelativeToolTip": "..\\DataAccess\\Repositories\\GradeRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T14:13:54.895Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "SubmissionRepository.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\DataAccess\\Repositories\\SubmissionRepository.cs",
+              "RelativeDocumentMoniker": "..\\DataAccess\\Repositories\\SubmissionRepository.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\DataAccess\\Repositories\\SubmissionRepository.cs",
+              "RelativeToolTip": "..\\DataAccess\\Repositories\\SubmissionRepository.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAwwAIAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T14:13:41.993Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "AssignmentRepository.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\DataAccess\\Repositories\\AssignmentRepository.cs",
+              "RelativeDocumentMoniker": "..\\DataAccess\\Repositories\\AssignmentRepository.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\DataAccess\\Repositories\\AssignmentRepository.cs",
+              "RelativeToolTip": "..\\DataAccess\\Repositories\\AssignmentRepository.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAswBQAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T14:10:57.477Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CourseRepository.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\DataAccess\\Repositories\\CourseRepository.cs",
+              "RelativeDocumentMoniker": "..\\DataAccess\\Repositories\\CourseRepository.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\DataAccess\\Repositories\\CourseRepository.cs",
+              "RelativeToolTip": "..\\DataAccess\\Repositories\\CourseRepository.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAADwvx8AAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T14:10:35.077Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "AssignmentService.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Business Logic\\Services\\AssignmentService.cs",
+              "RelativeDocumentMoniker": "..\\Business Logic\\Services\\AssignmentService.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Business Logic\\Services\\AssignmentService.cs",
+              "RelativeToolTip": "..\\Business Logic\\Services\\AssignmentService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T13:55:46.031Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "CourseService.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Business Logic\\Services\\CourseService.cs",
+              "RelativeDocumentMoniker": "..\\Business Logic\\Services\\CourseService.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Business Logic\\Services\\CourseService.cs",
+              "RelativeToolTip": "..\\Business Logic\\Services\\CourseService.cs",
+              "ViewState": "AgIAAHoAAAAAAAAAAAAAAIEAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T13:53:20.365Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "ISubmissionRepository.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Interfaces\\ISubmissionRepository.cs",
+              "RelativeDocumentMoniker": "..\\Domain\\Interfaces\\ISubmissionRepository.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Interfaces\\ISubmissionRepository.cs",
+              "RelativeToolTip": "..\\Domain\\Interfaces\\ISubmissionRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T13:49:51.198Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "IGradeRepository.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Interfaces\\IGradeRepository.cs",
+              "RelativeDocumentMoniker": "..\\Domain\\Interfaces\\IGradeRepository.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Interfaces\\IGradeRepository.cs",
+              "RelativeToolTip": "..\\Domain\\Interfaces\\IGradeRepository.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAsAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T13:49:43.852Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "ICourseEnrollmentRepository.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Interfaces\\ICourseEnrollmentRepository.cs",
+              "RelativeDocumentMoniker": "..\\Domain\\Interfaces\\ICourseEnrollmentRepository.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Interfaces\\ICourseEnrollmentRepository.cs",
+              "RelativeToolTip": "..\\Domain\\Interfaces\\ICourseEnrollmentRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T13:49:27.29Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "IAssignmentRepository.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Interfaces\\IAssignmentRepository.cs",
+              "RelativeDocumentMoniker": "..\\Domain\\Interfaces\\IAssignmentRepository.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Interfaces\\IAssignmentRepository.cs",
+              "RelativeToolTip": "..\\Domain\\Interfaces\\IAssignmentRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T13:44:55.433Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "ICourseRepository.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Interfaces\\ICourseRepository.cs",
+              "RelativeDocumentMoniker": "..\\Domain\\Interfaces\\ICourseRepository.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Interfaces\\ICourseRepository.cs",
+              "RelativeToolTip": "..\\Domain\\Interfaces\\ICourseRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T13:44:15.36Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "IAssignmentService.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Interfaces\\IAssignmentService.cs",
+              "RelativeDocumentMoniker": "..\\Domain\\Interfaces\\IAssignmentService.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Interfaces\\IAssignmentService.cs",
+              "RelativeToolTip": "..\\Domain\\Interfaces\\IAssignmentService.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAwwBUAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T13:39:58.159Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "ICourseService.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Interfaces\\ICourseService.cs",
+              "RelativeDocumentMoniker": "..\\Domain\\Interfaces\\ICourseService.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Interfaces\\ICourseService.cs",
+              "RelativeToolTip": "..\\Domain\\Interfaces\\ICourseService.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAQwBYAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T13:39:09.574Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "GetAllUserResponse.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Contracts\\User\\GetAllUserResponse.cs",
+              "RelativeDocumentMoniker": "Contracts\\User\\GetAllUserResponse.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Contracts\\User\\GetAllUserResponse.cs",
+              "RelativeToolTip": "Contracts\\User\\GetAllUserResponse.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T13:31:33.483Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "GetUserResponse.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Contracts\\User\\GetUserResponse.cs",
+              "RelativeDocumentMoniker": "Contracts\\User\\GetUserResponse.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Contracts\\User\\GetUserResponse.cs",
+              "RelativeToolTip": "Contracts\\User\\GetUserResponse.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T13:23:33.715Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "CreateUserRequest.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Contracts\\User\\CreateUserRequest.cs",
+              "RelativeDocumentMoniker": "Contracts\\User\\CreateUserRequest.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Contracts\\User\\CreateUserRequest.cs",
+              "RelativeToolTip": "Contracts\\User\\CreateUserRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAQwAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-11T13:20:42.042Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "Classroom",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Classroom.csproj",
+              "RelativeDocumentMoniker": "Classroom.csproj",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Classroom.csproj",
+              "RelativeToolTip": "Classroom.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-12-11T13:09:24.945Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "Controllers\\UserController.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Controllers\\UserController.cs",
+              "RelativeToolTip": "Controllers\\UserController.cs",
+              "ViewState": "AgIAAIQBAAAAAAAAAAAMwI0BAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T10:42:45.15Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Program.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAzwBkAAABQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T10:32:34.226Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "IRepositoryWrapper.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Interfaces\\IRepositoryWrapper.cs",
+              "RelativeDocumentMoniker": "..\\Domain\\Interfaces\\IRepositoryWrapper.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Interfaces\\IRepositoryWrapper.cs",
+              "RelativeToolTip": "..\\Domain\\Interfaces\\IRepositoryWrapper.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-28T12:35:23.121Z",
+              "WhenOpened": "2025-12-08T10:30:29.991Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "IRepositoryBase.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Interfaces\\IRepositoryBase.cs",
+              "RelativeDocumentMoniker": "..\\Domain\\Interfaces\\IRepositoryBase.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Interfaces\\IRepositoryBase.cs",
+              "RelativeToolTip": "..\\Domain\\Interfaces\\IRepositoryBase.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T10:29:35.207Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "UserService.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Business Logic\\Services\\UserService.cs",
+              "RelativeDocumentMoniker": "..\\Business Logic\\Services\\UserService.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Business Logic\\Services\\UserService.cs",
+              "RelativeToolTip": "..\\Business Logic\\Services\\UserService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAiwBIAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T10:26:45.861Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "RepositoryWrapper.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\DataAccess\\Wrapper\\RepositoryWrapper.cs",
+              "RelativeDocumentMoniker": "..\\DataAccess\\Wrapper\\RepositoryWrapper.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\DataAccess\\Wrapper\\RepositoryWrapper.cs",
+              "RelativeToolTip": "..\\DataAccess\\Wrapper\\RepositoryWrapper.cs",
+              "ViewState": "AgIAAFcAAAAAAAAAAAA7wDYAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T10:24:21.293Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "RepositoryBase.cs",
+              "DocumentMoniker": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\DataAccess\\Repositories\\RepositoryBase.cs",
+              "RelativeDocumentMoniker": "..\\DataAccess\\Repositories\\RepositoryBase.cs",
+              "ToolTip": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\DataAccess\\Repositories\\RepositoryBase.cs",
+              "RelativeToolTip": "..\\DataAccess\\Repositories\\RepositoryBase.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-08T10:04:11.215Z",
               "EditorCaption": ""
             }
           ]

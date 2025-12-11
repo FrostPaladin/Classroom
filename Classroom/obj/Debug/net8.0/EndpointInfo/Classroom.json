@@ -1,87 +1,167 @@
 {
   "openapi": "3.0.1",
   "info": {
-    "title": "Classroom",
-    "version": "1.0"
+    "title": "Учебный класс API",
+    "description": "Этот API является аналогом Google Classroom, где вы можете создавать или записываться в разные классы или курсы, и легко следить за заданиями и постами.",
+    "contact": {
+      "name": "Пример контакта",
+      "url": "https://example.com/contact"
+    },
+    "license": {
+      "name": "Пример лицензии",
+      "url": "https://example.com/license"
+    },
+    "version": "v1"
   },
   "paths": {
-    "/api/User": {
+    "/api/Assignment": {
       "get": {
         "tags": [
-          "User"
+          "Assignment"
         ],
+        "summary": "Получить все задания",
+        "description": "Возвращает список всех заданий в системе\r\n\r\nПример ответа:\r\n\r\n    GET /api/Assignment\r\n    [\r\n      {\r\n        \"id\": 1,\r\n        \"title\": \"Домашнее задание по математике\",\r\n        \"description\": \"Решить задачи на производные\",\r\n        \"courseId\": 1,\r\n        \"maxPoints\": 100,\r\n        \"dueDate\": \"2024-12-31T23:59:59Z\",\r\n        \"status\": \"published\",\r\n        \"assignmentType\": \"homework\"\r\n      }\r\n    ]",
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Успешное получение списка заданий",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Assignment"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Assignment"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Assignment"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
           }
         }
       },
       "post": {
         "tags": [
-          "User"
+          "Assignment"
         ],
+        "summary": "Создание нового задания",
+        "description": "Создает новое задание в системе.\r\n\r\nТипы заданий (assignmentType):\r\n- \"homework\" - Домашнее задание\r\n- \"quiz\" - Тест\r\n- \"exam\" - Экзамен\r\n- \"project\" - Проект\r\n- \"material\" - Учебный материал\r\n\r\nСтатусы (status):\r\n- \"draft\" - Черновик\r\n- \"published\" - Опубликовано\r\n- \"scheduled\" - Запланировано\r\n\r\nПример запроса:\r\n\r\n    POST /api/Assignment\r\n    {\r\n      \"title\": \"Домашнее задание по математике\",\r\n      \"description\": \"Решить задачи на производные\",\r\n      \"instructions\": \"Решить все задачи из учебника стр. 45-50\",\r\n      \"courseId\": 1,\r\n      \"createdById\": 2,\r\n      \"maxPoints\": 100,\r\n      \"dueDate\": \"2024-12-31T23:59:59Z\",\r\n      \"assignmentType\": \"homework\",\r\n      \"status\": \"published\"\r\n    }",
         "requestBody": {
+          "description": "Данные для создания задания",
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/User"
+                "$ref": "#/components/schemas/CreateAssignmentRequest"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/User"
+                "$ref": "#/components/schemas/CreateAssignmentRequest"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/User"
+                "$ref": "#/components/schemas/CreateAssignmentRequest"
               }
             }
           }
         },
         "responses": {
-          "200": {
-            "description": "Success"
-          }
-        }
-      },
-      "put": {
-        "tags": [
-          "User"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/User"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/User"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/User"
+          "201": {
+            "description": "Задание успешно создано",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assignment"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assignment"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assignment"
+                }
               }
             }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Success"
+          },
+          "400": {
+            "description": "Некорректные данные",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Курс не найден",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
           }
         }
-      },
-      "delete": {
+      }
+    },
+    "/api/Assignment/{id}": {
+      "get": {
         "tags": [
-          "User"
+          "Assignment"
         ],
+        "summary": "Получить задание по ID",
+        "description": "Возвращает информацию о конкретном задании\r\n\r\nПример запроса:\r\n\r\n    GET /api/Assignment/1\r\n    \r\nПример ответа:\r\n\r\n    {\r\n      \"id\": 1,\r\n      \"title\": \"Домашнее задание по математике\",\r\n      \"description\": \"Решить задачи на производные\",\r\n      \"instructions\": \"Решить все задачи из учебника стр. 45-50\",\r\n      \"courseId\": 1,\r\n      \"createdBy\": 2,\r\n      \"maxPoints\": 100,\r\n      \"dueDate\": \"2024-12-31T23:59:59Z\",\r\n      \"assignmentType\": \"homework\",\r\n      \"status\": \"published\",\r\n      \"createdAt\": \"2024-01-15T10:30:00Z\"\r\n    }",
         "parameters": [
           {
             "name": "id",
-            "in": "query",
+            "in": "path",
+            "description": "ID задания",
+            "required": true,
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -90,19 +170,3142 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Задание найдено",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assignment"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assignment"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assignment"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Задание не найдено",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Assignment"
+        ],
+        "summary": "Обновление задания",
+        "description": "Обновляет информацию о существующем задании\r\n\r\nПример запроса:\r\n\r\n    PUT /api/Assignment/1\r\n    {\r\n      \"title\": \"Обновленное задание по математике\",\r\n      \"description\": \"Решить задачи на интегралы\",\r\n      \"instructions\": \"Решить задачи 1-10\",\r\n      \"maxPoints\": 50,\r\n      \"dueDate\": \"2024-12-25T23:59:59Z\",\r\n      \"assignmentType\": \"quiz\",\r\n      \"status\": \"published\"\r\n    }",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID задания",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Обновленные данные задания",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAssignmentRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAssignmentRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAssignmentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Задание успешно обновлено"
+          },
+          "400": {
+            "description": "Некорректные данные",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Задание не найдено",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Assignment"
+        ],
+        "summary": "Удаление задания",
+        "description": "Удаляет задание из системы.\r\nВнимание: это действие необратимо! Все связанные отправки и оценки также будут удалены.\r\n\r\nПример запроса:\r\n\r\n    DELETE /api/Assignment/1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID задания для удаления",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Задание успешно удалено"
+          },
+          "404": {
+            "description": "Задание не найдено",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
           }
         }
       }
     },
-    "/api/User/{id}": {
+    "/api/Assignment/course/{courseId}": {
       "get": {
         "tags": [
-          "User"
+          "Assignment"
         ],
+        "summary": "Получить задания по курсу",
+        "description": "Возвращает все задания для указанного курса\r\n\r\nПример запроса:\r\n\r\n    GET /api/Assignment/course/1",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "description": "ID курса",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешное получение заданий",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Assignment"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Assignment"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Assignment"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/Assignment/teacher/{teacherId}": {
+      "get": {
+        "tags": [
+          "Assignment"
+        ],
+        "summary": "Получить задания по преподавателю",
+        "description": "Возвращает все задания, созданные указанным преподавателем\r\n\r\nПример запроса:\r\n\r\n    GET /api/Assignment/teacher/2",
+        "parameters": [
+          {
+            "name": "teacherId",
+            "in": "path",
+            "description": "ID преподавателя",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешное получение заданий",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Assignment"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Assignment"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Assignment"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Assignment/student/{studentId}": {
+      "get": {
+        "tags": [
+          "Assignment"
+        ],
+        "summary": "Получить задания для студента",
+        "description": "Возвращает все задания, доступные для указанного студента (по курсам, на которые он записан)\r\n\r\nПример запроса:\r\n\r\n    GET /api/Assignment/student/3",
+        "parameters": [
+          {
+            "name": "studentId",
+            "in": "path",
+            "description": "ID студента",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешное получение заданий",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Assignment"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Assignment"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Assignment"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Assignment/{assignmentId}/submit/{studentId}": {
+      "post": {
+        "tags": [
+          "Assignment"
+        ],
+        "summary": "Отправить решение задания",
+        "description": "Студент отправляет решение задания. Можно отправить текстовое решение или прикрепить файл.\r\n\r\nПример запроса:\r\n\r\n    POST /api/Assignment/1/submit/3\r\n    {\r\n      \"submissionText\": \"Решение задачи...\",\r\n      \"submissionFileUrl\": \"https://example.com/file.pdf\",\r\n      \"submissionFileName\": \"my_solution.pdf\"\r\n    }",
+        "parameters": [
+          {
+            "name": "assignmentId",
+            "in": "path",
+            "description": "ID задания",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "studentId",
+            "in": "path",
+            "description": "ID студента",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Данные отправки",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitAssignmentRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitAssignmentRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitAssignmentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Решение успешно отправлено",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Submission"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Submission"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Submission"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Решение уже отправлено",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/Assignment/{assignmentId}/submissions": {
+      "get": {
+        "tags": [
+          "Assignment"
+        ],
+        "summary": "Получить все отправки для задания",
+        "description": "Возвращает список всех отправок (решений) для указанного задания.\r\nДоступно только для преподавателей курса.\r\n\r\nПример запроса:\r\n\r\n    GET /api/Assignment/1/submissions",
+        "parameters": [
+          {
+            "name": "assignmentId",
+            "in": "path",
+            "description": "ID задания",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешное получение отправок",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Submission"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Submission"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Submission"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Доступ запрещен",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Assignment/status/{status}": {
+      "get": {
+        "tags": [
+          "Assignment"
+        ],
+        "summary": "Получить задания с фильтрацией по статусу",
+        "description": "Возвращает задания с указанным статусом (draft, published, scheduled)\r\n\r\nПример запроса:\r\n\r\n    GET /api/Assignment/status/published",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "path",
+            "description": "Статус задания",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Assignment"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Assignment"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Assignment"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Course": {
+      "get": {
+        "tags": [
+          "Course"
+        ],
+        "summary": "Получить все курсы",
+        "description": "Возвращает список всех курсов в системе\r\n\r\nПример ответа:\r\n\r\n    GET /api/Course\r\n    [\r\n      {\r\n        \"id\": 1,\r\n        \"title\": \"Математический анализ\",\r\n        \"description\": \"Курс по математическому анализу для первого курса\",\r\n        \"subject\": \"Математика\",\r\n        \"classCode\": \"MATH101\",\r\n        \"createdById\": 2,\r\n        \"isArchived\": false,\r\n        \"createdAt\": \"2024-01-15T10:30:00Z\"\r\n      }\r\n    ]",
+        "responses": {
+          "200": {
+            "description": "Успешное получение списка курсов",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Course"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Course"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Course"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Course"
+        ],
+        "summary": "Создание нового курса",
+        "description": "Создает новый курс в системе. ClassCode должен быть уникальным.\r\n\r\nПример запроса:\r\n\r\n    POST /api/Course\r\n    {\r\n      \"title\": \"Математический анализ\",\r\n      \"description\": \"Курс по математическому анализу для первого курса\",\r\n      \"subject\": \"Математика\",\r\n      \"section\": \"A\",\r\n      \"room\": \"101\",\r\n      \"classCode\": \"MATH101\",\r\n      \"themeColor\": \"#1a73e8\",\r\n      \"createdById\": 2\r\n    }",
+        "requestBody": {
+          "description": "Данные для создания курса",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCourseRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCourseRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCourseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Курс успешно создан",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Course"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Course"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Course"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Курс с таким кодом уже существует",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/Course/{id}": {
+      "get": {
+        "tags": [
+          "Course"
+        ],
+        "summary": "Получить курс по ID",
+        "description": "Возвращает информацию о конкретном курсе\r\n\r\nПример запроса:\r\n\r\n    GET /api/Course/1\r\n    \r\nПример ответа:\r\n\r\n    {\r\n      \"id\": 1,\r\n      \"title\": \"Математический анализ\",\r\n      \"description\": \"Курс по математическому анализу для первого курса\",\r\n      \"subject\": \"Математика\",\r\n      \"section\": \"A\",\r\n      \"room\": \"101\",\r\n      \"classCode\": \"MATH101\",\r\n      \"themeColor\": \"#1a73e8\",\r\n      \"createdById\": 2,\r\n      \"isArchived\": false,\r\n      \"createdAt\": \"2024-01-15T10:30:00Z\",\r\n      \"updatedAt\": \"2024-01-15T10:30:00Z\"\r\n    }",
         "parameters": [
           {
             "name": "id",
+            "in": "path",
+            "description": "ID курса",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Курс найден",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Course"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Course"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Course"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Курс не найден",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Course"
+        ],
+        "summary": "Обновление курса",
+        "description": "Обновляет информацию о существующем курсе\r\n\r\nПример запроса:\r\n\r\n    PUT /api/Course/1\r\n    {\r\n      \"title\": \"Обновленный курс математики\",\r\n      \"description\": \"Обновленный курс по математическому анализу\",\r\n      \"subject\": \"Высшая математика\",\r\n      \"section\": \"B\",\r\n      \"room\": \"202\",\r\n      \"classCode\": \"MATH102\",\r\n      \"themeColor\": \"#FF5733\",\r\n      \"isArchived\": false\r\n    }",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID курса",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Обновленные данные курса",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCourseRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCourseRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCourseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Курс успешно обновлен"
+          },
+          "400": {
+            "description": "Некорректные данные",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Курс не найден",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Course"
+        ],
+        "summary": "Удаление курса",
+        "description": "Удаляет курс из системы.\r\nВнимание: это действие необратимо! Все связанные задания, отправки и записи также будут удалены.\r\nРекомендуется архивировать курс вместо удаления.\r\n\r\nПример запроса:\r\n\r\n    DELETE /api/Course/1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID курса для удаления",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Курс успешно удален"
+          },
+          "404": {
+            "description": "Курс не найден",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/Course/code/{classCode}": {
+      "get": {
+        "tags": [
+          "Course"
+        ],
+        "summary": "Получить курс по коду класса",
+        "description": "Возвращает курс по уникальному коду класса (например, \"MATH101\")\r\n\r\nПример запроса:\r\n\r\n    GET /api/Course/code/MATH101",
+        "parameters": [
+          {
+            "name": "classCode",
+            "in": "path",
+            "description": "Уникальный код класса",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Курс найден",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Course"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Course"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Course"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Курс не найден",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Course/user/{userId}": {
+      "get": {
+        "tags": [
+          "Course"
+        ],
+        "summary": "Получить курсы пользователя",
+        "description": "Возвращает все курсы, в которых участвует указанный пользователь (как студент или преподаватель)\r\n\r\nПример запроса:\r\n\r\n    GET /api/Course/user/3",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "description": "ID пользователя",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешное получение курсов",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Course"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Course"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Course"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Course/teacher/{teacherId}": {
+      "get": {
+        "tags": [
+          "Course"
+        ],
+        "summary": "Получить курсы преподавателя",
+        "description": "Возвращает все курсы, которые ведет указанный преподаватель\r\n\r\nПример запроса:\r\n\r\n    GET /api/Course/teacher/2",
+        "parameters": [
+          {
+            "name": "teacherId",
+            "in": "path",
+            "description": "ID преподавателя",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешное получение курсов",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Course"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Course"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Course"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Course/{courseId}/enroll/{studentId}": {
+      "post": {
+        "tags": [
+          "Course"
+        ],
+        "summary": "Записать студента на курс",
+        "description": "Добавляет студента на курс. Студент получает доступ к материалам и заданиям курса.\r\n\r\nПример запроса:\r\n\r\n    POST /api/Course/1/enroll/3",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "description": "ID курса",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "studentId",
+            "in": "path",
+            "description": "ID студента",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Студент успешно записан на курс"
+          },
+          "400": {
+            "description": "Некорректные данные",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Курс или студент не найден",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Студент уже записан на этот курс",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Course/{courseId}/unenroll/{studentId}": {
+      "delete": {
+        "tags": [
+          "Course"
+        ],
+        "summary": "Отменить запись студента на курс",
+        "description": "Удаляет студента из курса. Студент теряет доступ к материалам и заданиям курса.\r\n\r\nПример запроса:\r\n\r\n    DELETE /api/Course/1/unenroll/3",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "description": "ID курса",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "studentId",
+            "in": "path",
+            "description": "ID студента",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Студент успешно удален с курса"
+          },
+          "400": {
+            "description": "Некорректные данные",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Курс или запись не найдена",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Course/{courseId}/students": {
+      "get": {
+        "tags": [
+          "Course"
+        ],
+        "summary": "Получить студентов курса",
+        "description": "Возвращает список всех студентов, записанных на указанный курс\r\n\r\nПример запроса:\r\n\r\n    GET /api/Course/1/students",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "description": "ID курса",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешное получение студентов",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/User"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/User"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/User"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Course/{courseId}/teachers": {
+      "get": {
+        "tags": [
+          "Course"
+        ],
+        "summary": "Получить преподавателей курса",
+        "description": "Возвращает список всех преподавателей, ведущих указанный курс\r\n\r\nПример запроса:\r\n\r\n    GET /api/Course/1/teachers",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "description": "ID курса",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешное получение преподавателей",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/User"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/User"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/User"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Course/{id}/archive": {
+      "post": {
+        "tags": [
+          "Course"
+        ],
+        "summary": "Архивировать курс",
+        "description": "Архивирует курс. Архивные курсы скрыты из основного списка, но сохраняют все данные.\r\n\r\nПример запроса:\r\n\r\n    POST /api/Course/1/archive",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID курса",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Курс успешно архивирован"
+          },
+          "404": {
+            "description": "Курс не найден",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Course/{id}/restore": {
+      "post": {
+        "tags": [
+          "Course"
+        ],
+        "summary": "Восстановить курс из архива",
+        "description": "Восстанавливает архивный курс. Курс снова становится видимым в основном списке.\r\n\r\nПример запроса:\r\n\r\n    POST /api/Course/1/restore",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID курса",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Курс успешно восстановлен"
+          },
+          "404": {
+            "description": "Курс не найден",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Course/{courseId}/stats": {
+      "get": {
+        "tags": [
+          "Course"
+        ],
+        "summary": "Получить статистику курса",
+        "description": "Возвращает статистическую информацию о курсе: количество студентов, преподавателей, заданий\r\n\r\nПример запроса:\r\n\r\n    GET /api/Course/1/stats\r\n    \r\nПример ответа:\r\n\r\n    {\r\n      \"studentCount\": 25,\r\n      \"teacherCount\": 2,\r\n      \"assignmentCount\": 10,\r\n      \"activeAssignments\": 8,\r\n      \"archivedAssignments\": 2\r\n    }",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "description": "ID курса",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": { }
+              },
+              "application/json": {
+                "schema": { }
+              },
+              "text/json": {
+                "schema": { }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Enrollment": {
+      "get": {
+        "tags": [
+          "Enrollment"
+        ],
+        "summary": "Получить все записи на курсы",
+        "description": "Возвращает список всех записей студентов и преподавателей на курсы\r\n\r\nПример ответа:\r\n\r\n    GET /api/Enrollment\r\n    [\r\n      {\r\n        \"id\": 1,\r\n        \"courseId\": 1,\r\n        \"userId\": 3,\r\n        \"enrollmentRole\": \"student\",\r\n        \"enrollmentDate\": \"2024-01-15T10:30:00Z\",\r\n        \"isActive\": true\r\n      }\r\n    ]",
+        "responses": {
+          "200": {
+            "description": "Успешное получение списка записей",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CourseEnrollment"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CourseEnrollment"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CourseEnrollment"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Enrollment"
+        ],
+        "summary": "Создание новой записи на курс",
+        "description": "Создает новую запись пользователя на курс с указанной ролью\r\n\r\nПример запроса:\r\n\r\n    POST /api/Enrollment\r\n    {\r\n      \"courseId\": 1,\r\n      \"userId\": 3,\r\n      \"enrollmentRole\": \"student\"\r\n    }",
+        "requestBody": {
+          "description": "Данные для создания записи",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEnrollmentRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEnrollmentRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEnrollmentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Запись успешно создана",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseEnrollment"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseEnrollment"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseEnrollment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Курс или пользователь не найден",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Пользователь уже записан на этот курс",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/Enrollment/{id}": {
+      "get": {
+        "tags": [
+          "Enrollment"
+        ],
+        "summary": "Получить запись по ID",
+        "description": "Возвращает информацию о конкретной записи на курс\r\n\r\nПример запроса:\r\n\r\n    GET /api/Enrollment/1\r\n    \r\nПример ответа:\r\n\r\n    {\r\n      \"id\": 1,\r\n      \"courseId\": 1,\r\n      \"userId\": 3,\r\n      \"enrollmentRole\": \"student\",\r\n      \"enrollmentDate\": \"2024-01-15T10:30:00Z\",\r\n      \"isActive\": true\r\n    }",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID записи",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Запись найдена",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseEnrollment"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseEnrollment"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseEnrollment"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Запись не найдена",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Enrollment"
+        ],
+        "summary": "Обновление записи на курс",
+        "description": "Обновляет информацию о существующей записи на курс (например, меняет роль или активность)\r\n\r\nПример запроса:\r\n\r\n    PUT /api/Enrollment/1\r\n    {\r\n      \"enrollmentRole\": \"teacher\",\r\n      \"isActive\": true\r\n    }",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID записи",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Обновленные данные записи",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEnrollmentRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEnrollmentRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEnrollmentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Запись успешно обновлена"
+          },
+          "400": {
+            "description": "Некорректные данные",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Запись не найдена",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Enrollment"
+        ],
+        "summary": "Удаление записи на курс",
+        "description": "Удаляет запись пользователя на курс.\r\nВнимание: пользователь потеряет доступ к курсу и всем его материалам!\r\n\r\nПример запроса:\r\n\r\n    DELETE /api/Enrollment/1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID записи для удаления",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Запись успешно удалена"
+          },
+          "404": {
+            "description": "Запись не найдена",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/Enrollment/course/{courseId}": {
+      "get": {
+        "tags": [
+          "Enrollment"
+        ],
+        "summary": "Получить записи по курсу",
+        "description": "Возвращает все записи (студентов и преподавателей) для указанного курса\r\n\r\nПример запроса:\r\n\r\n    GET /api/Enrollment/course/1",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "description": "ID курса",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешное получение записей",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CourseEnrollment"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CourseEnrollment"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CourseEnrollment"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Enrollment/user/{userId}": {
+      "get": {
+        "tags": [
+          "Enrollment"
+        ],
+        "summary": "Получить записи по пользователю",
+        "description": "Возвращает все курсы, на которые записан указанный пользователь\r\n\r\nПример запроса:\r\n\r\n    GET /api/Enrollment/user/3",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "description": "ID пользователя",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешное получение записей",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CourseEnrollment"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CourseEnrollment"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CourseEnrollment"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Enrollment/course/{courseId}/role/{role}": {
+      "get": {
+        "tags": [
+          "Enrollment"
+        ],
+        "summary": "Получить записи по роли на курсе",
+        "description": "Возвращает всех пользователей с указанной ролью на курсе (student или teacher)\r\n\r\nПример запроса:\r\n\r\n    GET /api/Enrollment/course/1/role/student",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "description": "ID курса",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "role",
+            "in": "path",
+            "description": "Роль (student или teacher)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешное получение записей",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CourseEnrollment"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CourseEnrollment"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CourseEnrollment"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Enrollment/course/{courseId}/stats": {
+      "get": {
+        "tags": [
+          "Enrollment"
+        ],
+        "summary": "Получить статистику курса",
+        "description": "Возвращает статистическую информацию о записях на курс: количество студентов и преподавателей\r\n\r\nПример запроса:\r\n\r\n    GET /api/Enrollment/course/1/stats\r\n    \r\nПример ответа:\r\n\r\n    {\r\n      \"studentCount\": 25,\r\n      \"teacherCount\": 2,\r\n      \"totalParticipants\": 27\r\n    }",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "description": "ID курса",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешное получение статистики",
+            "content": {
+              "text/plain": {
+                "schema": { }
+              },
+              "application/json": {
+                "schema": { }
+              },
+              "text/json": {
+                "schema": { }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Enrollment/course/{courseId}/user/{userId}": {
+      "delete": {
+        "tags": [
+          "Enrollment"
+        ],
+        "summary": "Удалить пользователя из курса",
+        "description": "Удаляет пользователя из курса по ID курса и ID пользователя\r\n\r\nПример запроса:\r\n\r\n    DELETE /api/Enrollment/course/1/user/3",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "description": "ID курса",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "description": "ID пользователя",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Пользователь успешно удален с курса"
+          },
+          "400": {
+            "description": "Некорректные данные",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Запись не найдена",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Enrollment/course/{courseId}/user/{userId}/check": {
+      "get": {
+        "tags": [
+          "Enrollment"
+        ],
+        "summary": "Проверить запись пользователя на курс",
+        "description": "Проверяет, записан ли пользователь на курс, и возвращает информацию о его роли\r\n\r\nПример запроса:\r\n\r\n    GET /api/Enrollment/course/1/user/3/check\r\n    \r\nПример ответа:\r\n\r\n    {\r\n      \"isEnrolled\": true,\r\n      \"isTeacher\": false,\r\n      \"isStudent\": true,\r\n      \"role\": \"student\"\r\n    }",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "description": "ID курса",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "description": "ID пользователя",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешная проверка",
+            "content": {
+              "text/plain": {
+                "schema": { }
+              },
+              "application/json": {
+                "schema": { }
+              },
+              "text/json": {
+                "schema": { }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Enrollment/course/{courseId}/bulk-enroll": {
+      "post": {
+        "tags": [
+          "Enrollment"
+        ],
+        "summary": "Массовая запись пользователей на курс",
+        "description": "Записывает нескольких пользователей на курс одной операцией\r\n\r\nПример запроса:\r\n\r\n    POST /api/Enrollment/course/1/bulk-enroll\r\n    {\r\n      \"userIds\": [3, 4, 5],\r\n      \"role\": \"student\"\r\n    }\r\n    \r\nПример ответа:\r\n\r\n    {\r\n      \"message\": \"Successfully enrolled 2 users\",\r\n      \"failedCount\": 1,\r\n      \"failedUserIds\": [5]\r\n    }",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "description": "ID курса",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Данные для массовой записи",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BulkEnrollmentRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BulkEnrollmentRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/BulkEnrollmentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Массовая запись завершена",
+            "content": {
+              "text/plain": {
+                "schema": { }
+              },
+              "application/json": {
+                "schema": { }
+              },
+              "text/json": {
+                "schema": { }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Grade": {
+      "get": {
+        "tags": [
+          "Grade"
+        ],
+        "summary": "Получить все оценки",
+        "description": "Возвращает список всех оценок в системе\r\n\r\nПример ответа:\r\n\r\n    GET /api/Grade\r\n    [\r\n      {\r\n        \"id\": 1,\r\n        \"submissionId\": 1,\r\n        \"assignmentId\": 1,\r\n        \"studentId\": 3,\r\n        \"pointsEarned\": 85,\r\n        \"maxPoints\": 100,\r\n        \"feedback\": \"Хорошая работа\",\r\n        \"gradedById\": 2,\r\n        \"gradedAt\": \"2024-01-15T10:30:00Z\",\r\n        \"createdAt\": \"2024-01-15T10:30:00Z\"\r\n      }\r\n    ]",
+        "responses": {
+          "200": {
+            "description": "Успешное получение списка оценок",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GradeResponse"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GradeResponse"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GradeResponse"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Grade"
+        ],
+        "summary": "Создание новой оценки",
+        "description": "Создает новую оценку для отправленного задания.\r\nОценка может быть создана только для отправки, которая еще не оценена.\r\n\r\nПример запроса:\r\n\r\n    POST /api/Grade\r\n    {\r\n      \"submissionId\": 1,\r\n      \"assignmentId\": 1,\r\n      \"studentId\": 3,\r\n      \"pointsEarned\": 85,\r\n      \"maxPoints\": 100,\r\n      \"feedback\": \"Хорошая работа, но можно лучше\",\r\n      \"gradedById\": 2\r\n    }",
+        "requestBody": {
+          "description": "Данные для создания оценки",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateGradeRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateGradeRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateGradeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Оценка успешно создана",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Grade"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Grade"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Grade"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Отправка не найдена",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Отправка уже оценена",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/Grade/{id}": {
+      "get": {
+        "tags": [
+          "Grade"
+        ],
+        "summary": "Получить оценку по ID",
+        "description": "Возвращает информацию о конкретной оценке\r\n\r\nПример запроса:\r\n\r\n    GET /api/Grade/1\r\n    \r\nПример ответа:\r\n\r\n    {\r\n      \"id\": 1,\r\n      \"submissionId\": 1,\r\n      \"assignmentId\": 1,\r\n      \"studentId\": 3,\r\n      \"pointsEarned\": 85,\r\n      \"maxPoints\": 100,\r\n      \"feedback\": \"Хорошая работа\",\r\n      \"gradedById\": 2,\r\n      \"gradedAt\": \"2024-01-15T10:30:00Z\",\r\n      \"createdAt\": \"2024-01-15T10:30:00Z\"\r\n    }",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID оценки",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Оценка найдена",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/GradeResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GradeResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GradeResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Оценка не найдена",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Grade"
+        ],
+        "summary": "Обновление оценки",
+        "description": "Обновляет информацию о существующей оценке (например, изменяет баллы или комментарий)\r\n\r\nПример запроса:\r\n\r\n    PUT /api/Grade/1\r\n    {\r\n      \"pointsEarned\": 90,\r\n      \"maxPoints\": 100,\r\n      \"feedback\": \"Отличная работа!\"\r\n    }",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID оценки",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Обновленные данные оценки",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateGradeRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateGradeRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateGradeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Оценка успешно обновлена"
+          },
+          "400": {
+            "description": "Некорректные данные",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Оценка не найдена",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Grade"
+        ],
+        "summary": "Удаление оценки",
+        "description": "Удаляет оценку из системы.\r\nВнимание: это действие необратимо! После удаления оценку нельзя восстановить.\r\n\r\nПример запроса:\r\n\r\n    DELETE /api/Grade/1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID оценки для удаления",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Оценка успешно удалена"
+          },
+          "404": {
+            "description": "Оценка не найдена",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/Grade/student/{studentId}": {
+      "get": {
+        "tags": [
+          "Grade"
+        ],
+        "summary": "Получить оценки студента",
+        "description": "Возвращает все оценки указанного студента по всем курсам и заданиям\r\n\r\nПример запроса:\r\n\r\n    GET /api/Grade/student/3",
+        "parameters": [
+          {
+            "name": "studentId",
+            "in": "path",
+            "description": "ID студента",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешное получение оценок",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Grade"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Grade"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Grade"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Grade/assignment/{assignmentId}": {
+      "get": {
+        "tags": [
+          "Grade"
+        ],
+        "summary": "Получить оценки по заданию",
+        "description": "Возвращает все оценки для указанного задания\r\n\r\nПример запроса:\r\n\r\n    GET /api/Grade/assignment/1",
+        "parameters": [
+          {
+            "name": "assignmentId",
+            "in": "path",
+            "description": "ID задания",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешное получение оценок",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Grade"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Grade"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Grade"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Grade/course/{courseId}": {
+      "get": {
+        "tags": [
+          "Grade"
+        ],
+        "summary": "Получить оценки по курсу",
+        "description": "Возвращает все оценки по всем заданиям указанного курса\r\n\r\nПример запроса:\r\n\r\n    GET /api/Grade/course/1",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "description": "ID курса",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешное получение оценок",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Grade"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Grade"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Grade"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Grade/student/{studentId}/average": {
+      "get": {
+        "tags": [
+          "Grade"
+        ],
+        "summary": "Получить средний балл студента",
+        "description": "Возвращает средний балл указанного студента по всем оцененным заданиям\r\n\r\nПример запроса:\r\n\r\n    GET /api/Grade/student/3/average\r\n    \r\nПример ответа:\r\n\r\n    {\r\n      \"average\": 87.5\r\n    }",
+        "parameters": [
+          {
+            "name": "studentId",
+            "in": "path",
+            "description": "ID студента",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешное получение среднего балла",
+            "content": {
+              "text/plain": {
+                "schema": { }
+              },
+              "application/json": {
+                "schema": { }
+              },
+              "text/json": {
+                "schema": { }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Grade/assignment/{assignmentId}/statistics": {
+      "get": {
+        "tags": [
+          "Grade"
+        ],
+        "parameters": [
+          {
+            "name": "assignmentId",
             "in": "path",
             "required": true,
             "schema": {
@@ -113,17 +3316,1133 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/GradeStatistics"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GradeStatistics"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GradeStatistics"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
         }
       }
     },
-    "/WeatherForecast": {
+    "/api/Grade/student/{studentId}/course/{courseId}": {
       "get": {
         "tags": [
-          "WeatherForecast"
+          "Grade"
         ],
-        "operationId": "GetWeatherForecast",
+        "summary": "Получить оценки студента по курсу",
+        "description": "Возвращает все оценки указанного студента по конкретному курсу\r\n\r\nПример запроса:\r\n\r\n    GET /api/Grade/student/3/course/1",
+        "parameters": [
+          {
+            "name": "studentId",
+            "in": "path",
+            "description": "ID студента",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "courseId",
+            "in": "path",
+            "description": "ID курса",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешное получение оценок",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Grade"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Grade"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Grade"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Submission": {
+      "get": {
+        "tags": [
+          "Submission"
+        ],
+        "summary": "Получить все отправленные задания",
+        "description": "Возвращает список всех отправленных заданий в системе\r\n\r\nПример ответа:\r\n\r\n    GET /api/Submission\r\n    [\r\n      {\r\n        \"id\": 1,\r\n        \"assignmentId\": 1,\r\n        \"studentId\": 3,\r\n        \"submissionText\": \"Решение задачи...\",\r\n        \"submissionFileUrl\": \"https://example.com/file.pdf\",\r\n        \"submissionFileName\": \"solution.pdf\",\r\n        \"submittedAt\": \"2024-01-15T10:30:00Z\",\r\n        \"status\": \"submitted\",\r\n        \"lateSubmission\": false\r\n      }\r\n    ]",
+        "responses": {
+          "200": {
+            "description": "Успешное получение списка отправленных заданий",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Submission"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Submission"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Submission"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/Submission/{id}": {
+      "get": {
+        "tags": [
+          "Submission"
+        ],
+        "summary": "Получить отправленное задание по ID",
+        "description": "Возвращает информацию о конкретном отправленном задании\r\n\r\nПример запроса:\r\n\r\n    GET /api/Submission/1\r\n    \r\nПример ответа:\r\n\r\n    {\r\n      \"id\": 1,\r\n      \"assignmentId\": 1,\r\n      \"studentId\": 3,\r\n      \"submissionText\": \"Решение задачи...\",\r\n      \"submissionFileUrl\": \"https://example.com/file.pdf\",\r\n      \"submissionFileName\": \"solution.pdf\",\r\n      \"submittedAt\": \"2024-01-15T10:30:00Z\",\r\n      \"status\": \"submitted\",\r\n      \"lateSubmission\": false\r\n    }",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID отправленного задания",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Отправленное задание найдено",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Submission"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Submission"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Submission"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Отправленное задание не найдено",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/Submission/assignment/{assignmentId}": {
+      "get": {
+        "tags": [
+          "Submission"
+        ],
+        "summary": "Получить отправленные задания по заданию",
+        "description": "Возвращает все отправленные задания для указанного задания\r\n(полезно для преподавателей, чтобы посмотреть все решения одного задания)\r\n\r\nПример запроса:\r\n\r\n    GET /api/Submission/assignment/1",
+        "parameters": [
+          {
+            "name": "assignmentId",
+            "in": "path",
+            "description": "ID задания",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешное получение отправленных заданий",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Submission"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Submission"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Submission"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Submission/student/{studentId}": {
+      "get": {
+        "tags": [
+          "Submission"
+        ],
+        "summary": "Получить отправленные задания студента",
+        "description": "Возвращает все отправленные задания указанного студента\r\n\r\nПример запроса:\r\n\r\n    GET /api/Submission/student/3",
+        "parameters": [
+          {
+            "name": "studentId",
+            "in": "path",
+            "description": "ID студента",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешное получение отправленных заданий",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Submission"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Submission"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Submission"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Submission/{id}/grade": {
+      "put": {
+        "tags": [
+          "Submission"
+        ],
+        "summary": "Оценить отправленное задание",
+        "description": "Выставляет оценку за отправленное задание.\r\nТолько преподаватель курса может оценивать задания.\r\n\r\nПример запроса:\r\n\r\n    PUT /api/Submission/1/grade\r\n    {\r\n      \"pointsEarned\": 85,\r\n      \"maxPoints\": 100,\r\n      \"feedback\": \"Хорошая работа, но можно было более подробно раскрыть тему\",\r\n      \"gradedById\": 2\r\n    }\r\n    \r\nПример ответа:\r\n\r\n    {\r\n      \"id\": 1,\r\n      \"submissionId\": 1,\r\n      \"assignmentId\": 1,\r\n      \"studentId\": 3,\r\n      \"pointsEarned\": 85,\r\n      \"maxPoints\": 100,\r\n      \"feedback\": \"Хорошая работа...\",\r\n      \"gradedBy\": 2,\r\n      \"gradedAt\": \"2024-01-15T10:30:00Z\"\r\n    }",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID отправленного задания",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Данные для оценки",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GradeSubmissionRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GradeSubmissionRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/GradeSubmissionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Задание успешно оценено",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Grade"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Grade"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Grade"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Отправленное задание не найдено",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Задание уже оценено",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Нет прав для оценки задания",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Submission"
+        ],
+        "summary": "Получить оценку отправленного задания",
+        "description": "Возвращает оценку для указанного отправленного задания.\r\nЕсли задание еще не оценено, возвращает 404.\r\n\r\nПример запроса:\r\n\r\n    GET /api/Submission/1/grade\r\n    \r\nПример ответа:\r\n\r\n    {\r\n      \"id\": 1,\r\n      \"submissionId\": 1,\r\n      \"assignmentId\": 1,\r\n      \"studentId\": 3,\r\n      \"pointsEarned\": 85,\r\n      \"maxPoints\": 100,\r\n      \"feedback\": \"Хорошая работа\",\r\n      \"gradedBy\": 2,\r\n      \"gradedAt\": \"2024-01-15T10:30:00Z\"\r\n    }",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID отправленного задания",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Оценка найдена",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Grade"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Grade"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Grade"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Оценка не найдена (задание не оценено)",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Submission/student/{studentId}/course/{courseId}": {
+      "get": {
+        "tags": [
+          "Submission"
+        ],
+        "summary": "Получить отправленные задания студента по курсу",
+        "description": "Возвращает все отправленные задания указанного студента по конкретному курсу\r\n\r\nПример запроса:\r\n\r\n    GET /api/Submission/student/3/course/1",
+        "parameters": [
+          {
+            "name": "studentId",
+            "in": "path",
+            "description": "ID студента",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "courseId",
+            "in": "path",
+            "description": "ID курса",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешное получение отправленных заданий",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Submission"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Submission"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Submission"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Submission/assignment/{assignmentId}/stats": {
+      "get": {
+        "tags": [
+          "Submission"
+        ],
+        "summary": "Получить статистику по отправленным заданиям",
+        "description": "Возвращает статистическую информацию по отправленным заданиям для указанного задания\r\n\r\nПример запроса:\r\n\r\n    GET /api/Submission/assignment/1/stats\r\n    \r\nПример ответа:\r\n\r\n    {\r\n      \"totalSubmissions\": 25,\r\n      \"gradedSubmissions\": 20,\r\n      \"ungradedSubmissions\": 5,\r\n      \"lateSubmissions\": 3,\r\n      \"onTimeSubmissions\": 22\r\n    }",
+        "parameters": [
+          {
+            "name": "assignmentId",
+            "in": "path",
+            "description": "ID задания",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешное получение статистики",
+            "content": {
+              "text/plain": {
+                "schema": { }
+              },
+              "application/json": {
+                "schema": { }
+              },
+              "text/json": {
+                "schema": { }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/User": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Получить всех пользователей",
+        "description": "Возвращает список всех пользователей системы\r\n\r\nПример ответа:\r\n\r\n    GET /api/User\r\n    [\r\n      {\r\n        \"id\": 1,\r\n        \"email\": \"student@example.com\",\r\n        \"firstName\": \"Иван\",\r\n        \"lastName\": \"Иванов\",\r\n        \"role\": \"student\",\r\n        \"avatarUrl\": null,\r\n        \"isActive\": true,\r\n        \"createdAt\": \"2024-01-15T10:30:00Z\"\r\n      }\r\n    ]",
+        "responses": {
+          "200": {
+            "description": "Успешное получение списка пользователей",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GetUserResponse"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GetUserResponse"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GetUserResponse"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Создание нового пользователя",
+        "description": "Создает нового пользователя в системе. Роль может быть: student, teacher, admin\r\n\r\nПример запроса:\r\n\r\n    POST /api/User\r\n    {\r\n      \"email\": \"newuser@example.com\",\r\n      \"password\": \"SecurePassword123!\",\r\n      \"firstName\": \"Иван\",\r\n      \"lastName\": \"Иванов\",\r\n      \"role\": \"student\",\r\n      \"avatarUrl\": \"https://example.com/avatar.jpg\"\r\n    }",
+        "requestBody": {
+          "description": "Данные для создания пользователя",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Пользователь успешно создан"
+          },
+          "400": {
+            "description": "Некорректные данные",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Пользователь с таким email уже существует",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/User/{id}": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Получить пользователя по ID",
+        "description": "Возвращает информацию о конкретном пользователе\r\n\r\nПример запроса:\r\n\r\n    GET /api/User/1\r\n    \r\nПример ответа:\r\n\r\n    {\r\n      \"id\": 1,\r\n      \"email\": \"student@example.com\",\r\n      \"firstName\": \"Иван\",\r\n      \"lastName\": \"Иванов\",\r\n      \"role\": \"student\",\r\n      \"avatarUrl\": null,\r\n      \"isActive\": true,\r\n      \"createdAt\": \"2024-01-15T10:30:00Z\"\r\n    }",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID пользователя",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Пользователь найден",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetUserResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetUserResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetUserResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Пользователь не найден",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Обновление данных пользователя",
+        "description": "Обновляет информацию о существующем пользователе\r\n\r\nПример запроса:\r\n\r\n    PUT /api/User/1\r\n    {\r\n      \"id\": 1,\r\n      \"email\": \"updated@example.com\",\r\n      \"firstName\": \"Петр\",\r\n      \"lastName\": \"Петров\",\r\n      \"role\": \"teacher\",\r\n      \"avatarUrl\": \"https://example.com/new-avatar.jpg\",\r\n      \"isActive\": true\r\n    }",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID пользователя",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Обновленные данные пользователя",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Пользователь успешно обновлен"
+          },
+          "400": {
+            "description": "Некорректные данные",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Пользователь не найден",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Удаление пользователя",
+        "description": "Удаляет пользователя из системы. \r\nВнимание: это действие необратимо!\r\n\r\nПример запроса:\r\n\r\n    DELETE /api/User/1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID пользователя для удаления",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Пользователь успешно удален"
+          },
+          "404": {
+            "description": "Пользователь не найден",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Ошибка сервера"
+          }
+        }
+      }
+    },
+    "/api/User/search/{email}": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Поиск пользователей по email",
+        "description": "Ищет пользователей по части email адреса\r\n\r\nПример запроса:\r\n\r\n    GET /api/User/search/example.com",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "path",
+            "description": "Часть email для поиска",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный поиск",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GetUserResponse"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GetUserResponse"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GetUserResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/User/role/{role}": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Получить пользователей по роли",
+        "description": "Возвращает всех пользователей с указанной ролью (student, teacher, admin)\r\n\r\nПример запроса:\r\n\r\n    GET /api/User/role/student",
+        "parameters": [
+          {
+            "name": "role",
+            "in": "path",
+            "description": "Роль пользователей",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Success",
@@ -132,7 +4451,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/WeatherForecast"
+                    "$ref": "#/components/schemas/GetUserResponse"
                   }
                 }
               },
@@ -140,7 +4459,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/WeatherForecast"
+                    "$ref": "#/components/schemas/GetUserResponse"
                   }
                 }
               },
@@ -148,7 +4467,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/WeatherForecast"
+                    "$ref": "#/components/schemas/GetUserResponse"
                   }
                 }
               }
@@ -416,6 +4735,24 @@
           },
           "user": {
             "$ref": "#/components/schemas/User"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BulkEnrollmentRequest": {
+        "type": "object",
+        "properties": {
+          "userIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          },
+          "role": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -727,49 +5064,208 @@
         },
         "additionalProperties": false
       },
-      "DateOnly": {
+      "CreateAssignmentRequest": {
         "type": "object",
         "properties": {
-          "year": {
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "instructions": {
+            "type": "string",
+            "nullable": true
+          },
+          "courseId": {
             "type": "integer",
             "format": "int32"
           },
-          "month": {
+          "createdById": {
             "type": "integer",
             "format": "int32"
           },
-          "day": {
-            "type": "integer",
-            "format": "int32"
+          "maxPoints": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
           },
-          "dayOfWeek": {
-            "$ref": "#/components/schemas/DayOfWeek"
+          "dueDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
           },
-          "dayOfYear": {
-            "type": "integer",
-            "format": "int32",
-            "readOnly": true
+          "assignmentType": {
+            "type": "string",
+            "nullable": true
           },
-          "dayNumber": {
-            "type": "integer",
-            "format": "int32",
-            "readOnly": true
+          "status": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
       },
-      "DayOfWeek": {
-        "enum": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "type": "integer",
-        "format": "int32"
+      "CreateCourseRequest": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "subject": {
+            "type": "string",
+            "nullable": true
+          },
+          "section": {
+            "type": "string",
+            "nullable": true
+          },
+          "room": {
+            "type": "string",
+            "nullable": true
+          },
+          "classCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "themeColor": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdBy": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateEnrollmentRequest": {
+        "type": "object",
+        "properties": {
+          "courseId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "enrollmentRole": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateGradeRequest": {
+        "type": "object",
+        "properties": {
+          "submissionId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "assignmentId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "studentId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pointsEarned": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "maxPoints": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "feedback": {
+            "type": "string",
+            "nullable": true
+          },
+          "gradedById": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateUserRequest": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          },
+          "firstName": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastName": {
+            "type": "string",
+            "nullable": true
+          },
+          "role": {
+            "type": "string",
+            "nullable": true
+          },
+          "avatarUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetUserResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "firstName": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastName": {
+            "type": "string",
+            "nullable": true
+          },
+          "role": {
+            "type": "string",
+            "nullable": true
+          },
+          "avatarUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
       },
       "Grade": {
         "type": "object",
@@ -839,6 +5335,136 @@
         },
         "additionalProperties": false
       },
+      "GradeResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "submissionId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "assignmentId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "studentId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pointsEarned": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "maxPoints": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "feedback": {
+            "type": "string",
+            "nullable": true
+          },
+          "gradedById": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "gradedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "studentName": {
+            "type": "string",
+            "nullable": true
+          },
+          "assignmentTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "graderName": {
+            "type": "string",
+            "nullable": true
+          },
+          "percentage": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "readOnly": true
+          },
+          "letterGrade": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "GradeStatistics": {
+        "type": "object",
+        "properties": {
+          "averageGrade": {
+            "type": "number",
+            "format": "double"
+          },
+          "highestGrade": {
+            "type": "number",
+            "format": "double"
+          },
+          "lowestGrade": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalGraded": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalUngraded": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "gradeDistribution": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "GradeSubmissionRequest": {
+        "type": "object",
+        "properties": {
+          "pointsEarned": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "maxPoints": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "feedback": {
+            "type": "string",
+            "nullable": true
+          },
+          "gradedById": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
       "Notification": {
         "type": "object",
         "properties": {
@@ -885,6 +5511,33 @@
           }
         },
         "additionalProperties": false
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "detail": {
+            "type": "string",
+            "nullable": true
+          },
+          "instance": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": { }
       },
       "Submission": {
         "type": "object",
@@ -938,6 +5591,160 @@
         },
         "additionalProperties": false
       },
+      "SubmitAssignmentRequest": {
+        "type": "object",
+        "properties": {
+          "submissionText": {
+            "type": "string",
+            "nullable": true
+          },
+          "submissionFileUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "submissionFileName": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateAssignmentRequest": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "instructions": {
+            "type": "string",
+            "nullable": true
+          },
+          "maxPoints": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "assignmentType": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateCourseRequest": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "subject": {
+            "type": "string",
+            "nullable": true
+          },
+          "section": {
+            "type": "string",
+            "nullable": true
+          },
+          "room": {
+            "type": "string",
+            "nullable": true
+          },
+          "classCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "themeColor": {
+            "type": "string",
+            "nullable": true
+          },
+          "isArchived": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateEnrollmentRequest": {
+        "type": "object",
+        "properties": {
+          "enrollmentRole": {
+            "type": "string",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateGradeRequest": {
+        "type": "object",
+        "properties": {
+          "pointsEarned": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "maxPoints": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "feedback": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateUserRequest": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastName": {
+            "type": "string",
+            "nullable": true
+          },
+          "role": {
+            "type": "string",
+            "nullable": true
+          },
+          "avatarUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "User": {
         "type": "object",
         "properties": {
@@ -970,8 +5777,7 @@
             "nullable": true
           },
           "isActive": {
-            "type": "boolean",
-            "nullable": true
+            "type": "boolean"
           },
           "createdAt": {
             "type": "string",
@@ -1065,28 +5871,6 @@
             "items": {
               "$ref": "#/components/schemas/Submission"
             },
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "WeatherForecast": {
-        "type": "object",
-        "properties": {
-          "date": {
-            "$ref": "#/components/schemas/DateOnly"
-          },
-          "temperatureC": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "temperatureF": {
-            "type": "integer",
-            "format": "int32",
-            "readOnly": true
-          },
-          "summary": {
-            "type": "string",
             "nullable": true
           }
         },

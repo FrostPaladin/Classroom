@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\79779\\source\\repos\\Domain\\Domain.csproj": {}
+    "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Domain.csproj": {}
   },
   "projects": {
-    "C:\\Users\\79779\\source\\repos\\Domain\\Domain.csproj": {
+    "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\79779\\source\\repos\\Domain\\Domain.csproj",
+        "projectUniqueName": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Domain.csproj",
         "projectName": "Domain",
-        "projectPath": "C:\\Users\\79779\\source\\repos\\Domain\\Domain.csproj",
+        "projectPath": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Domain.csproj",
         "packagesPath": "C:\\Users\\79779\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\79779\\source\\repos\\Domain\\obj\\",
+        "outputPath": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "G:\\base folder\\stuff\\New folder (2)\\NuGetPackages"
@@ -51,6 +51,18 @@
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[9.0.9, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.9, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",

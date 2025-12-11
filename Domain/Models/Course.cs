@@ -23,7 +23,7 @@ public partial class Course
 
     public string? ThumbnailUrl { get; set; }
 
-    public bool? IsArchived { get; set; }
+    public bool? IsArchived { get; set; } = false!;
 
     public int CreatedBy { get; set; }
 

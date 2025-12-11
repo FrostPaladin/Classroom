@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\79779\\source\\repos\\Classroom\\Classroom.csproj": {}
+    "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Classroom.csproj": {}
   },
   "projects": {
-    "C:\\Users\\79779\\source\\repos\\Business Logic\\Business Logic.csproj": {
+    "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Business Logic\\Business Logic.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\79779\\source\\repos\\Business Logic\\Business Logic.csproj",
+        "projectUniqueName": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Business Logic\\Business Logic.csproj",
         "projectName": "Business Logic",
-        "projectPath": "C:\\Users\\79779\\source\\repos\\Business Logic\\Business Logic.csproj",
+        "projectPath": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Business Logic\\Business Logic.csproj",
         "packagesPath": "C:\\Users\\79779\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\79779\\source\\repos\\Business Logic\\obj\\",
+        "outputPath": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Business Logic\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "G:\\base folder\\stuff\\New folder (2)\\NuGetPackages"
@@ -34,8 +34,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\79779\\source\\repos\\Domain\\Domain.csproj": {
-                "projectPath": "C:\\Users\\79779\\source\\repos\\Domain\\Domain.csproj"
+              "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Domain.csproj": {
+                "projectPath": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Domain.csproj"
               }
             }
           }
@@ -75,14 +75,14 @@
         }
       }
     },
-    "C:\\Users\\79779\\source\\repos\\Classroom\\Classroom.csproj": {
+    "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Classroom.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\79779\\source\\repos\\Classroom\\Classroom.csproj",
+        "projectUniqueName": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Classroom.csproj",
         "projectName": "Classroom",
-        "projectPath": "C:\\Users\\79779\\source\\repos\\Classroom\\Classroom.csproj",
+        "projectPath": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\Classroom.csproj",
         "packagesPath": "C:\\Users\\79779\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\79779\\source\\repos\\Classroom\\obj\\",
+        "outputPath": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Classroom\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "G:\\base folder\\stuff\\New folder (2)\\NuGetPackages"
@@ -105,14 +105,11 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\79779\\source\\repos\\Business Logic\\Business Logic.csproj": {
-                "projectPath": "C:\\Users\\79779\\source\\repos\\Business Logic\\Business Logic.csproj"
+              "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Business Logic\\Business Logic.csproj": {
+                "projectPath": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Business Logic\\Business Logic.csproj"
               },
-              "C:\\Users\\79779\\source\\repos\\DataAccess\\DataAccess.csproj": {
-                "projectPath": "C:\\Users\\79779\\source\\repos\\DataAccess\\DataAccess.csproj"
-              },
-              "C:\\Users\\79779\\source\\repos\\Domain\\Domain.csproj": {
-                "projectPath": "C:\\Users\\79779\\source\\repos\\Domain\\Domain.csproj"
+              "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\DataAccess\\DataAccess.csproj": {
+                "projectPath": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\DataAccess\\DataAccess.csproj"
               }
             }
           }
@@ -133,6 +130,10 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "BCrypt.Net-Next": {
+              "target": "Package",
+              "version": "[4.0.3, )"
+            },
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",
               "version": "[9.0.9, )"
@@ -175,14 +176,14 @@
         }
       }
     },
-    "C:\\Users\\79779\\source\\repos\\DataAccess\\DataAccess.csproj": {
+    "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\DataAccess\\DataAccess.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\79779\\source\\repos\\DataAccess\\DataAccess.csproj",
+        "projectUniqueName": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\DataAccess\\DataAccess.csproj",
         "projectName": "DataAccess",
-        "projectPath": "C:\\Users\\79779\\source\\repos\\DataAccess\\DataAccess.csproj",
+        "projectPath": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\DataAccess\\DataAccess.csproj",
         "packagesPath": "C:\\Users\\79779\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\79779\\source\\repos\\DataAccess\\obj\\",
+        "outputPath": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\DataAccess\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "G:\\base folder\\stuff\\New folder (2)\\NuGetPackages"
@@ -205,8 +206,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\79779\\source\\repos\\Domain\\Domain.csproj": {
-                "projectPath": "C:\\Users\\79779\\source\\repos\\Domain\\Domain.csproj"
+              "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Domain.csproj": {
+                "projectPath": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Domain.csproj"
               }
             }
           }
@@ -258,14 +259,14 @@
         }
       }
     },
-    "C:\\Users\\79779\\source\\repos\\Domain\\Domain.csproj": {
+    "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\79779\\source\\repos\\Domain\\Domain.csproj",
+        "projectUniqueName": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Domain.csproj",
         "projectName": "Domain",
-        "projectPath": "C:\\Users\\79779\\source\\repos\\Domain\\Domain.csproj",
+        "projectPath": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\Domain.csproj",
         "packagesPath": "C:\\Users\\79779\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\79779\\source\\repos\\Domain\\obj\\",
+        "outputPath": "G:\\base folder\\stuff\\Progstuff\\GitHub\\Classroom\\Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "G:\\base folder\\stuff\\New folder (2)\\NuGetPackages"
@@ -305,6 +306,18 @@
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[9.0.9, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.9, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",

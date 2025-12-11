@@ -13,3 +13,19 @@ C:\Users\79779\source\repos\Business Logic\bin\Debug\net8.0\DataAccess.dll
 C:\Users\79779\source\repos\Business Logic\bin\Debug\net8.0\DataAccess.pdb
 C:\Users\79779\source\repos\Business Logic\obj\Debug\net8.0\Business Logic.csproj.AssemblyReference.cache
 C:\Users\79779\source\repos\Business Logic\obj\Debug\net8.0\Business.31A8D8CC.Up2Date
+G:\base folder\stuff\Progstuff\GitHub\Classroom\Business Logic\bin\Debug\net8.0\Business Logic.deps.json
+G:\base folder\stuff\Progstuff\GitHub\Classroom\Business Logic\bin\Debug\net8.0\Business Logic.dll
+G:\base folder\stuff\Progstuff\GitHub\Classroom\Business Logic\bin\Debug\net8.0\Business Logic.pdb
+G:\base folder\stuff\Progstuff\GitHub\Classroom\Business Logic\bin\Debug\net8.0\Domain.dll
+G:\base folder\stuff\Progstuff\GitHub\Classroom\Business Logic\bin\Debug\net8.0\Domain.pdb
+G:\base folder\stuff\Progstuff\GitHub\Classroom\Business Logic\obj\Debug\net8.0\Business Logic.csproj.AssemblyReference.cache
+G:\base folder\stuff\Progstuff\GitHub\Classroom\Business Logic\obj\Debug\net8.0\Business Logic.GeneratedMSBuildEditorConfig.editorconfig
+G:\base folder\stuff\Progstuff\GitHub\Classroom\Business Logic\obj\Debug\net8.0\Business Logic.AssemblyInfoInputs.cache
+G:\base folder\stuff\Progstuff\GitHub\Classroom\Business Logic\obj\Debug\net8.0\Business Logic.AssemblyInfo.cs
+G:\base folder\stuff\Progstuff\GitHub\Classroom\Business Logic\obj\Debug\net8.0\Business Logic.csproj.CoreCompileInputs.cache
+G:\base folder\stuff\Progstuff\GitHub\Classroom\Business Logic\obj\Debug\net8.0\Business Logic.sourcelink.json
+G:\base folder\stuff\Progstuff\GitHub\Classroom\Business Logic\obj\Debug\net8.0\Business.31A8D8CC.Up2Date
+G:\base folder\stuff\Progstuff\GitHub\Classroom\Business Logic\obj\Debug\net8.0\Business Logic.dll
+G:\base folder\stuff\Progstuff\GitHub\Classroom\Business Logic\obj\Debug\net8.0\refint\Business Logic.dll
+G:\base folder\stuff\Progstuff\GitHub\Classroom\Business Logic\obj\Debug\net8.0\Business Logic.pdb
+G:\base folder\stuff\Progstuff\GitHub\Classroom\Business Logic\obj\Debug\net8.0\ref\Business Logic.dll

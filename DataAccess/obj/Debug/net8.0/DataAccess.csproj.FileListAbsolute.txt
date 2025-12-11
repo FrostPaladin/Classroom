@@ -12,3 +12,21 @@ C:\Users\79779\source\repos\DataAccess\obj\Debug\net8.0\refint\DataAccess.dll
 C:\Users\79779\source\repos\DataAccess\obj\Debug\net8.0\DataAccess.pdb
 C:\Users\79779\source\repos\DataAccess\obj\Debug\net8.0\DataAccess.genruntimeconfig.cache
 C:\Users\79779\source\repos\DataAccess\obj\Debug\net8.0\ref\DataAccess.dll
+G:\base folder\stuff\Progstuff\GitHub\Classroom\DataAccess\bin\Debug\net8.0\DataAccess.deps.json
+G:\base folder\stuff\Progstuff\GitHub\Classroom\DataAccess\bin\Debug\net8.0\DataAccess.runtimeconfig.json
+G:\base folder\stuff\Progstuff\GitHub\Classroom\DataAccess\bin\Debug\net8.0\DataAccess.dll
+G:\base folder\stuff\Progstuff\GitHub\Classroom\DataAccess\bin\Debug\net8.0\DataAccess.pdb
+G:\base folder\stuff\Progstuff\GitHub\Classroom\DataAccess\bin\Debug\net8.0\Domain.dll
+G:\base folder\stuff\Progstuff\GitHub\Classroom\DataAccess\bin\Debug\net8.0\Domain.pdb
+G:\base folder\stuff\Progstuff\GitHub\Classroom\DataAccess\obj\Debug\net8.0\DataAccess.csproj.AssemblyReference.cache
+G:\base folder\stuff\Progstuff\GitHub\Classroom\DataAccess\obj\Debug\net8.0\DataAccess.GeneratedMSBuildEditorConfig.editorconfig
+G:\base folder\stuff\Progstuff\GitHub\Classroom\DataAccess\obj\Debug\net8.0\DataAccess.AssemblyInfoInputs.cache
+G:\base folder\stuff\Progstuff\GitHub\Classroom\DataAccess\obj\Debug\net8.0\DataAccess.AssemblyInfo.cs
+G:\base folder\stuff\Progstuff\GitHub\Classroom\DataAccess\obj\Debug\net8.0\DataAccess.csproj.CoreCompileInputs.cache
+G:\base folder\stuff\Progstuff\GitHub\Classroom\DataAccess\obj\Debug\net8.0\DataAccess.sourcelink.json
+G:\base folder\stuff\Progstuff\GitHub\Classroom\DataAccess\obj\Debug\net8.0\DataAccess.csproj.Up2Date
+G:\base folder\stuff\Progstuff\GitHub\Classroom\DataAccess\obj\Debug\net8.0\DataAccess.dll
+G:\base folder\stuff\Progstuff\GitHub\Classroom\DataAccess\obj\Debug\net8.0\refint\DataAccess.dll
+G:\base folder\stuff\Progstuff\GitHub\Classroom\DataAccess\obj\Debug\net8.0\DataAccess.pdb
+G:\base folder\stuff\Progstuff\GitHub\Classroom\DataAccess\obj\Debug\net8.0\DataAccess.genruntimeconfig.cache
+G:\base folder\stuff\Progstuff\GitHub\Classroom\DataAccess\obj\Debug\net8.0\ref\DataAccess.dll

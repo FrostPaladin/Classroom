@@ -1,0 +1,1509 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Classroom</name>
+    </assembly>
+    <members>
+        <member name="T:BackendApi.Controllers.AssignmentController">
+            <summary>
+            Контроллер для управления заданиями
+            </summary>
+        </member>
+        <member name="M:BackendApi.Controllers.AssignmentController.GetAll">
+            <summary>
+            Получить все задания
+            </summary>
+            <remarks>
+            Возвращает список всех заданий в системе
+            
+            Пример ответа:
+            
+                GET /api/Assignment
+                [
+                  {
+                    "id": 1,
+                    "title": "Домашнее задание по математике",
+                    "description": "Решить задачи на производные",
+                    "courseId": 1,
+                    "maxPoints": 100,
+                    "dueDate": "2024-12-31T23:59:59Z",
+                    "status": "published",
+                    "assignmentType": "homework"
+                  }
+                ]
+                
+            </remarks>
+            <returns>Список заданий</returns>
+            <response code="200">Успешное получение списка заданий</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.AssignmentController.GetById(System.Int32)">
+            <summary>
+            Получить задание по ID
+            </summary>
+            <remarks>
+            Возвращает информацию о конкретном задании
+            
+            Пример запроса:
+            
+                GET /api/Assignment/1
+                
+            Пример ответа:
+            
+                {
+                  "id": 1,
+                  "title": "Домашнее задание по математике",
+                  "description": "Решить задачи на производные",
+                  "instructions": "Решить все задачи из учебника стр. 45-50",
+                  "courseId": 1,
+                  "createdBy": 2,
+                  "maxPoints": 100,
+                  "dueDate": "2024-12-31T23:59:59Z",
+                  "assignmentType": "homework",
+                  "status": "published",
+                  "createdAt": "2024-01-15T10:30:00Z"
+                }
+                
+            </remarks>
+            <param name="id">ID задания</param>
+            <returns>Информация о задании</returns>
+            <response code="200">Задание найдено</response>
+            <response code="404">Задание не найдено</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.AssignmentController.GetByCourse(System.Int32)">
+            <summary>
+            Получить задания по курсу
+            </summary>
+            <remarks>
+            Возвращает все задания для указанного курса
+            
+            Пример запроса:
+            
+                GET /api/Assignment/course/1
+                
+            </remarks>
+            <param name="courseId">ID курса</param>
+            <returns>Список заданий курса</returns>
+            <response code="200">Успешное получение заданий</response>
+            <response code="400">Некорректный запрос</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.AssignmentController.GetByTeacher(System.Int32)">
+            <summary>
+            Получить задания по преподавателю
+            </summary>
+            <remarks>
+            Возвращает все задания, созданные указанным преподавателем
+            
+            Пример запроса:
+            
+                GET /api/Assignment/teacher/2
+                
+            </remarks>
+            <param name="teacherId">ID преподавателя</param>
+            <returns>Список заданий преподавателя</returns>
+            <response code="200">Успешное получение заданий</response>
+            <response code="400">Некорректный запрос</response>
+        </member>
+        <member name="M:BackendApi.Controllers.AssignmentController.GetForStudent(System.Int32)">
+            <summary>
+            Получить задания для студента
+            </summary>
+            <remarks>
+            Возвращает все задания, доступные для указанного студента (по курсам, на которые он записан)
+            
+            Пример запроса:
+            
+                GET /api/Assignment/student/3
+                
+            </remarks>
+            <param name="studentId">ID студента</param>
+            <returns>Список заданий для студента</returns>
+            <response code="200">Успешное получение заданий</response>
+            <response code="400">Некорректный запрос</response>
+        </member>
+        <member name="M:BackendApi.Controllers.AssignmentController.Create(Classroom.Contracts.Assignment.CreateAssignmentRequest)">
+            <summary>
+            Создание нового задания
+            </summary>
+            <remarks>
+            Создает новое задание в системе.
+            
+            Типы заданий (assignmentType):
+            - "homework" - Домашнее задание
+            - "quiz" - Тест
+            - "exam" - Экзамен
+            - "project" - Проект
+            - "material" - Учебный материал
+            
+            Статусы (status):
+            - "draft" - Черновик
+            - "published" - Опубликовано
+            - "scheduled" - Запланировано
+            
+            Пример запроса:
+            
+                POST /api/Assignment
+                {
+                  "title": "Домашнее задание по математике",
+                  "description": "Решить задачи на производные",
+                  "instructions": "Решить все задачи из учебника стр. 45-50",
+                  "courseId": 1,
+                  "createdById": 2,
+                  "maxPoints": 100,
+                  "dueDate": "2024-12-31T23:59:59Z",
+                  "assignmentType": "homework",
+                  "status": "published"
+                }
+                
+            </remarks>
+            <param name="request">Данные для создания задания</param>
+            <returns>Созданное задание</returns>
+            <response code="201">Задание успешно создано</response>
+            <response code="400">Некорректные данные</response>
+            <response code="404">Курс не найден</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.AssignmentController.Update(System.Int32,Classroom.Contracts.Assignment.UpdateAssignmentRequest)">
+            <summary>
+            Обновление задания
+            </summary>
+            <remarks>
+            Обновляет информацию о существующем задании
+            
+            Пример запроса:
+            
+                PUT /api/Assignment/1
+                {
+                  "title": "Обновленное задание по математике",
+                  "description": "Решить задачи на интегралы",
+                  "instructions": "Решить задачи 1-10",
+                  "maxPoints": 50,
+                  "dueDate": "2024-12-25T23:59:59Z",
+                  "assignmentType": "quiz",
+                  "status": "published"
+                }
+                
+            </remarks>
+            <param name="id">ID задания</param>
+            <param name="request">Обновленные данные задания</param>
+            <returns>Результат обновления</returns>
+            <response code="200">Задание успешно обновлено</response>
+            <response code="400">Некорректные данные</response>
+            <response code="404">Задание не найдено</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.AssignmentController.Delete(System.Int32)">
+            <summary>
+            Удаление задания
+            </summary>
+            <remarks>
+            Удаляет задание из системы.
+            Внимание: это действие необратимо! Все связанные отправки и оценки также будут удалены.
+            
+            Пример запроса:
+            
+                DELETE /api/Assignment/1
+                
+            </remarks>
+            <param name="id">ID задания для удаления</param>
+            <returns>Результат удаления</returns>
+            <response code="200">Задание успешно удалено</response>
+            <response code="404">Задание не найдено</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.AssignmentController.SubmitAssignment(System.Int32,System.Int32,Classroom.Contracts.Assignment.SubmitAssignmentRequest)">
+            <summary>
+            Отправить решение задания
+            </summary>
+            <remarks>
+            Студент отправляет решение задания. Можно отправить текстовое решение или прикрепить файл.
+            
+            Пример запроса:
+            
+                POST /api/Assignment/1/submit/3
+                {
+                  "submissionText": "Решение задачи...",
+                  "submissionFileUrl": "https://example.com/file.pdf",
+                  "submissionFileName": "my_solution.pdf"
+                }
+                
+            </remarks>
+            <param name="assignmentId">ID задания</param>
+            <param name="studentId">ID студента</param>
+            <param name="request">Данные отправки</param>
+            <returns>Информация об отправке</returns>
+            <response code="200">Решение успешно отправлено</response>
+            <response code="400">Некорректные данные</response>
+            <response code="409">Решение уже отправлено</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.AssignmentController.GetSubmissions(System.Int32)">
+            <summary>
+            Получить все отправки для задания
+            </summary>
+            <remarks>
+            Возвращает список всех отправок (решений) для указанного задания.
+            Доступно только для преподавателей курса.
+            
+            Пример запроса:
+            
+                GET /api/Assignment/1/submissions
+                
+            </remarks>
+            <param name="assignmentId">ID задания</param>
+            <returns>Список отправок</returns>
+            <response code="200">Успешное получение отправок</response>
+            <response code="400">Некорректный запрос</response>
+            <response code="403">Доступ запрещен</response>
+        </member>
+        <member name="M:BackendApi.Controllers.AssignmentController.GetByStatus(System.String)">
+            <summary>
+            Получить задания с фильтрацией по статусу
+            </summary>
+            <remarks>
+            Возвращает задания с указанным статусом (draft, published, scheduled)
+            
+            Пример запроса:
+            
+                GET /api/Assignment/status/published
+                
+            </remarks>
+            <param name="status">Статус задания</param>
+            <returns>Список заданий с указанным статусом</returns>
+        </member>
+        <member name="T:BackendApi.Controllers.CourseController">
+            <summary>
+            Контроллер для управления курсами
+            </summary>
+        </member>
+        <member name="M:BackendApi.Controllers.CourseController.GetAll">
+            <summary>
+            Получить все курсы
+            </summary>
+            <remarks>
+            Возвращает список всех курсов в системе
+            
+            Пример ответа:
+            
+                GET /api/Course
+                [
+                  {
+                    "id": 1,
+                    "title": "Математический анализ",
+                    "description": "Курс по математическому анализу для первого курса",
+                    "subject": "Математика",
+                    "classCode": "MATH101",
+                    "createdById": 2,
+                    "isArchived": false,
+                    "createdAt": "2024-01-15T10:30:00Z"
+                  }
+                ]
+                
+            </remarks>
+            <returns>Список курсов</returns>
+            <response code="200">Успешное получение списка курсов</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.CourseController.GetById(System.Int32)">
+            <summary>
+            Получить курс по ID
+            </summary>
+            <remarks>
+            Возвращает информацию о конкретном курсе
+            
+            Пример запроса:
+            
+                GET /api/Course/1
+                
+            Пример ответа:
+            
+                {
+                  "id": 1,
+                  "title": "Математический анализ",
+                  "description": "Курс по математическому анализу для первого курса",
+                  "subject": "Математика",
+                  "section": "A",
+                  "room": "101",
+                  "classCode": "MATH101",
+                  "themeColor": "#1a73e8",
+                  "createdById": 2,
+                  "isArchived": false,
+                  "createdAt": "2024-01-15T10:30:00Z",
+                  "updatedAt": "2024-01-15T10:30:00Z"
+                }
+                
+            </remarks>
+            <param name="id">ID курса</param>
+            <returns>Информация о курсе</returns>
+            <response code="200">Курс найден</response>
+            <response code="404">Курс не найден</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.CourseController.GetByClassCode(System.String)">
+            <summary>
+            Получить курс по коду класса
+            </summary>
+            <remarks>
+            Возвращает курс по уникальному коду класса (например, "MATH101")
+            
+            Пример запроса:
+            
+                GET /api/Course/code/MATH101
+                
+            </remarks>
+            <param name="classCode">Уникальный код класса</param>
+            <returns>Информация о курсе</returns>
+            <response code="200">Курс найден</response>
+            <response code="404">Курс не найден</response>
+        </member>
+        <member name="M:BackendApi.Controllers.CourseController.GetCoursesByUser(System.Int32)">
+            <summary>
+            Получить курсы пользователя
+            </summary>
+            <remarks>
+            Возвращает все курсы, в которых участвует указанный пользователь (как студент или преподаватель)
+            
+            Пример запроса:
+            
+                GET /api/Course/user/3
+                
+            </remarks>
+            <param name="userId">ID пользователя</param>
+            <returns>Список курсов пользователя</returns>
+            <response code="200">Успешное получение курсов</response>
+            <response code="400">Некорректный запрос</response>
+        </member>
+        <member name="M:BackendApi.Controllers.CourseController.GetCoursesByTeacher(System.Int32)">
+            <summary>
+            Получить курсы преподавателя
+            </summary>
+            <remarks>
+            Возвращает все курсы, которые ведет указанный преподаватель
+            
+            Пример запроса:
+            
+                GET /api/Course/teacher/2
+                
+            </remarks>
+            <param name="teacherId">ID преподавателя</param>
+            <returns>Список курсов преподавателя</returns>
+            <response code="200">Успешное получение курсов</response>
+            <response code="400">Некорректный запрос</response>
+        </member>
+        <member name="M:BackendApi.Controllers.CourseController.Create(Classroom.Contracts.Course.CreateCourseRequest)">
+            <summary>
+            Создание нового курса
+            </summary>
+            <remarks>
+            Создает новый курс в системе. ClassCode должен быть уникальным.
+            
+            Пример запроса:
+            
+                POST /api/Course
+                {
+                  "title": "Математический анализ",
+                  "description": "Курс по математическому анализу для первого курса",
+                  "subject": "Математика",
+                  "section": "A",
+                  "room": "101",
+                  "classCode": "MATH101",
+                  "themeColor": "#1a73e8",
+                  "createdById": 2
+                }
+                
+            </remarks>
+            <param name="request">Данные для создания курса</param>
+            <returns>Созданный курс</returns>
+            <response code="201">Курс успешно создан</response>
+            <response code="400">Некорректные данные</response>
+            <response code="409">Курс с таким кодом уже существует</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.CourseController.Update(System.Int32,Classroom.Contracts.Course.UpdateCourseRequest)">
+            <summary>
+            Обновление курса
+            </summary>
+            <remarks>
+            Обновляет информацию о существующем курсе
+            
+            Пример запроса:
+            
+                PUT /api/Course/1
+                {
+                  "title": "Обновленный курс математики",
+                  "description": "Обновленный курс по математическому анализу",
+                  "subject": "Высшая математика",
+                  "section": "B",
+                  "room": "202",
+                  "classCode": "MATH102",
+                  "themeColor": "#FF5733",
+                  "isArchived": false
+                }
+                
+            </remarks>
+            <param name="id">ID курса</param>
+            <param name="request">Обновленные данные курса</param>
+            <returns>Результат обновления</returns>
+            <response code="200">Курс успешно обновлен</response>
+            <response code="400">Некорректные данные</response>
+            <response code="404">Курс не найден</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.CourseController.Delete(System.Int32)">
+            <summary>
+            Удаление курса
+            </summary>
+            <remarks>
+            Удаляет курс из системы.
+            Внимание: это действие необратимо! Все связанные задания, отправки и записи также будут удалены.
+            Рекомендуется архивировать курс вместо удаления.
+            
+            Пример запроса:
+            
+                DELETE /api/Course/1
+                
+            </remarks>
+            <param name="id">ID курса для удаления</param>
+            <returns>Результат удаления</returns>
+            <response code="200">Курс успешно удален</response>
+            <response code="404">Курс не найден</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.CourseController.EnrollStudent(System.Int32,System.Int32)">
+            <summary>
+            Записать студента на курс
+            </summary>
+            <remarks>
+            Добавляет студента на курс. Студент получает доступ к материалам и заданиям курса.
+            
+            Пример запроса:
+            
+                POST /api/Course/1/enroll/3
+                
+            </remarks>
+            <param name="courseId">ID курса</param>
+            <param name="studentId">ID студента</param>
+            <returns>Результат записи</returns>
+            <response code="200">Студент успешно записан на курс</response>
+            <response code="400">Некорректные данные</response>
+            <response code="404">Курс или студент не найден</response>
+            <response code="409">Студент уже записан на этот курс</response>
+        </member>
+        <member name="M:BackendApi.Controllers.CourseController.UnenrollStudent(System.Int32,System.Int32)">
+            <summary>
+            Отменить запись студента на курс
+            </summary>
+            <remarks>
+            Удаляет студента из курса. Студент теряет доступ к материалам и заданиям курса.
+            
+            Пример запроса:
+            
+                DELETE /api/Course/1/unenroll/3
+                
+            </remarks>
+            <param name="courseId">ID курса</param>
+            <param name="studentId">ID студента</param>
+            <returns>Результат отмены записи</returns>
+            <response code="200">Студент успешно удален с курса</response>
+            <response code="400">Некорректные данные</response>
+            <response code="404">Курс или запись не найдена</response>
+        </member>
+        <member name="M:BackendApi.Controllers.CourseController.GetCourseStudents(System.Int32)">
+            <summary>
+            Получить студентов курса
+            </summary>
+            <remarks>
+            Возвращает список всех студентов, записанных на указанный курс
+            
+            Пример запроса:
+            
+                GET /api/Course/1/students
+                
+            </remarks>
+            <param name="courseId">ID курса</param>
+            <returns>Список студентов курса</returns>
+            <response code="200">Успешное получение студентов</response>
+            <response code="400">Некорректный запрос</response>
+        </member>
+        <member name="M:BackendApi.Controllers.CourseController.GetCourseTeachers(System.Int32)">
+            <summary>
+            Получить преподавателей курса
+            </summary>
+            <remarks>
+            Возвращает список всех преподавателей, ведущих указанный курс
+            
+            Пример запроса:
+            
+                GET /api/Course/1/teachers
+                
+            </remarks>
+            <param name="courseId">ID курса</param>
+            <returns>Список преподавателей курса</returns>
+            <response code="200">Успешное получение преподавателей</response>
+            <response code="400">Некорректный запрос</response>
+        </member>
+        <member name="M:BackendApi.Controllers.CourseController.ArchiveCourse(System.Int32)">
+            <summary>
+            Архивировать курс
+            </summary>
+            <remarks>
+            Архивирует курс. Архивные курсы скрыты из основного списка, но сохраняют все данные.
+            
+            Пример запроса:
+            
+                POST /api/Course/1/archive
+                
+            </remarks>
+            <param name="id">ID курса</param>
+            <returns>Результат архивации</returns>
+            <response code="200">Курс успешно архивирован</response>
+            <response code="404">Курс не найден</response>
+        </member>
+        <member name="M:BackendApi.Controllers.CourseController.RestoreCourse(System.Int32)">
+            <summary>
+            Восстановить курс из архива
+            </summary>
+            <remarks>
+            Восстанавливает архивный курс. Курс снова становится видимым в основном списке.
+            
+            Пример запроса:
+            
+                POST /api/Course/1/restore
+                
+            </remarks>
+            <param name="id">ID курса</param>
+            <returns>Результат восстановления</returns>
+            <response code="200">Курс успешно восстановлен</response>
+            <response code="404">Курс не найден</response>
+        </member>
+        <member name="M:BackendApi.Controllers.CourseController.GetCourseStats(System.Int32)">
+            <summary>
+            Получить статистику курса
+            </summary>
+            <remarks>
+            Возвращает статистическую информацию о курсе: количество студентов, преподавателей, заданий
+            
+            Пример запроса:
+            
+                GET /api/Course/1/stats
+                
+            Пример ответа:
+            
+                {
+                  "studentCount": 25,
+                  "teacherCount": 2,
+                  "assignmentCount": 10,
+                  "activeAssignments": 8,
+                  "archivedAssignments": 2
+                }
+                
+            </remarks>
+            <param name="courseId">ID курса</param>
+            <returns>Статистика курса</returns>
+        </member>
+        <member name="T:BackendApi.Controllers.EnrollmentController">
+            <summary>
+            Контроллер для управления записями на курсы
+            </summary>
+        </member>
+        <member name="M:BackendApi.Controllers.EnrollmentController.GetAll">
+            <summary>
+            Получить все записи на курсы
+            </summary>
+            <remarks>
+            Возвращает список всех записей студентов и преподавателей на курсы
+            
+            Пример ответа:
+            
+                GET /api/Enrollment
+                [
+                  {
+                    "id": 1,
+                    "courseId": 1,
+                    "userId": 3,
+                    "enrollmentRole": "student",
+                    "enrollmentDate": "2024-01-15T10:30:00Z",
+                    "isActive": true
+                  }
+                ]
+                
+            </remarks>
+            <returns>Список записей на курсы</returns>
+            <response code="200">Успешное получение списка записей</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.EnrollmentController.GetById(System.Int32)">
+            <summary>
+            Получить запись по ID
+            </summary>
+            <remarks>
+            Возвращает информацию о конкретной записи на курс
+            
+            Пример запроса:
+            
+                GET /api/Enrollment/1
+                
+            Пример ответа:
+            
+                {
+                  "id": 1,
+                  "courseId": 1,
+                  "userId": 3,
+                  "enrollmentRole": "student",
+                  "enrollmentDate": "2024-01-15T10:30:00Z",
+                  "isActive": true
+                }
+                
+            </remarks>
+            <param name="id">ID записи</param>
+            <returns>Информация о записи</returns>
+            <response code="200">Запись найдена</response>
+            <response code="404">Запись не найдена</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.EnrollmentController.GetByCourse(System.Int32)">
+            <summary>
+            Получить записи по курсу
+            </summary>
+            <remarks>
+            Возвращает все записи (студентов и преподавателей) для указанного курса
+            
+            Пример запроса:
+            
+                GET /api/Enrollment/course/1
+                
+            </remarks>
+            <param name="courseId">ID курса</param>
+            <returns>Список записей на курс</returns>
+            <response code="200">Успешное получение записей</response>
+            <response code="400">Некорректный запрос</response>
+        </member>
+        <member name="M:BackendApi.Controllers.EnrollmentController.GetByUser(System.Int32)">
+            <summary>
+            Получить записи по пользователю
+            </summary>
+            <remarks>
+            Возвращает все курсы, на которые записан указанный пользователь
+            
+            Пример запроса:
+            
+                GET /api/Enrollment/user/3
+                
+            </remarks>
+            <param name="userId">ID пользователя</param>
+            <returns>Список записей пользователя</returns>
+            <response code="200">Успешное получение записей</response>
+            <response code="400">Некорректный запрос</response>
+        </member>
+        <member name="M:BackendApi.Controllers.EnrollmentController.GetByRole(System.Int32,System.String)">
+            <summary>
+            Получить записи по роли на курсе
+            </summary>
+            <remarks>
+            Возвращает всех пользователей с указанной ролью на курсе (student или teacher)
+            
+            Пример запроса:
+            
+                GET /api/Enrollment/course/1/role/student
+                
+            </remarks>
+            <param name="courseId">ID курса</param>
+            <param name="role">Роль (student или teacher)</param>
+            <returns>Список записей с указанной ролью</returns>
+            <response code="200">Успешное получение записей</response>
+            <response code="400">Некорректный запрос</response>
+        </member>
+        <member name="M:BackendApi.Controllers.EnrollmentController.GetCourseStats(System.Int32)">
+            <summary>
+            Получить статистику курса
+            </summary>
+            <remarks>
+            Возвращает статистическую информацию о записях на курс: количество студентов и преподавателей
+            
+            Пример запроса:
+            
+                GET /api/Enrollment/course/1/stats
+                
+            Пример ответа:
+            
+                {
+                  "studentCount": 25,
+                  "teacherCount": 2,
+                  "totalParticipants": 27
+                }
+                
+            </remarks>
+            <param name="courseId">ID курса</param>
+            <returns>Статистика записей на курс</returns>
+            <response code="200">Успешное получение статистики</response>
+            <response code="400">Некорректный запрос</response>
+        </member>
+        <member name="M:BackendApi.Controllers.EnrollmentController.Create(Classroom.Contracts.Enrollment.CreateEnrollmentRequest)">
+            <summary>
+            Создание новой записи на курс
+            </summary>
+            <remarks>
+            Создает новую запись пользователя на курс с указанной ролью
+            
+            Пример запроса:
+            
+                POST /api/Enrollment
+                {
+                  "courseId": 1,
+                  "userId": 3,
+                  "enrollmentRole": "student"
+                }
+                
+            </remarks>
+            <param name="request">Данные для создания записи</param>
+            <returns>Созданная запись</returns>
+            <response code="201">Запись успешно создана</response>
+            <response code="400">Некорректные данные</response>
+            <response code="404">Курс или пользователь не найден</response>
+            <response code="409">Пользователь уже записан на этот курс</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.EnrollmentController.Update(System.Int32,Classroom.Contracts.Enrollment.UpdateEnrollmentRequest)">
+            <summary>
+            Обновление записи на курс
+            </summary>
+            <remarks>
+            Обновляет информацию о существующей записи на курс (например, меняет роль или активность)
+            
+            Пример запроса:
+            
+                PUT /api/Enrollment/1
+                {
+                  "enrollmentRole": "teacher",
+                  "isActive": true
+                }
+                
+            </remarks>
+            <param name="id">ID записи</param>
+            <param name="request">Обновленные данные записи</param>
+            <returns>Результат обновления</returns>
+            <response code="200">Запись успешно обновлена</response>
+            <response code="400">Некорректные данные</response>
+            <response code="404">Запись не найдена</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.EnrollmentController.Delete(System.Int32)">
+            <summary>
+            Удаление записи на курс
+            </summary>
+            <remarks>
+            Удаляет запись пользователя на курс.
+            Внимание: пользователь потеряет доступ к курсу и всем его материалам!
+            
+            Пример запроса:
+            
+                DELETE /api/Enrollment/1
+                
+            </remarks>
+            <param name="id">ID записи для удаления</param>
+            <returns>Результат удаления</returns>
+            <response code="200">Запись успешно удалена</response>
+            <response code="404">Запись не найдена</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.EnrollmentController.RemoveFromCourse(System.Int32,System.Int32)">
+            <summary>
+            Удалить пользователя из курса
+            </summary>
+            <remarks>
+            Удаляет пользователя из курса по ID курса и ID пользователя
+            
+            Пример запроса:
+            
+                DELETE /api/Enrollment/course/1/user/3
+                
+            </remarks>
+            <param name="courseId">ID курса</param>
+            <param name="userId">ID пользователя</param>
+            <returns>Результат удаления</returns>
+            <response code="200">Пользователь успешно удален с курса</response>
+            <response code="400">Некорректные данные</response>
+            <response code="404">Запись не найдена</response>
+        </member>
+        <member name="M:BackendApi.Controllers.EnrollmentController.CheckEnrollment(System.Int32,System.Int32)">
+            <summary>
+            Проверить запись пользователя на курс
+            </summary>
+            <remarks>
+            Проверяет, записан ли пользователь на курс, и возвращает информацию о его роли
+            
+            Пример запроса:
+            
+                GET /api/Enrollment/course/1/user/3/check
+                
+            Пример ответа:
+            
+                {
+                  "isEnrolled": true,
+                  "isTeacher": false,
+                  "isStudent": true,
+                  "role": "student"
+                }
+                
+            </remarks>
+            <param name="courseId">ID курса</param>
+            <param name="userId">ID пользователя</param>
+            <returns>Информация о записи</returns>
+            <response code="200">Успешная проверка</response>
+            <response code="400">Некорректные данные</response>
+        </member>
+        <member name="M:BackendApi.Controllers.EnrollmentController.BulkEnroll(System.Int32,Classroom.Contracts.Enrollment.BulkEnrollmentRequest)">
+            <summary>
+            Массовая запись пользователей на курс
+            </summary>
+            <remarks>
+            Записывает нескольких пользователей на курс одной операцией
+            
+            Пример запроса:
+            
+                POST /api/Enrollment/course/1/bulk-enroll
+                {
+                  "userIds": [3, 4, 5],
+                  "role": "student"
+                }
+                
+            Пример ответа:
+            
+                {
+                  "message": "Successfully enrolled 2 users",
+                  "failedCount": 1,
+                  "failedUserIds": [5]
+                }
+                
+            </remarks>
+            <param name="courseId">ID курса</param>
+            <param name="request">Данные для массовой записи</param>
+            <returns>Результат массовой записи</returns>
+            <response code="200">Массовая запись завершена</response>
+            <response code="400">Некорректные данные</response>
+        </member>
+        <member name="T:BackendApi.Controllers.GradeController">
+            <summary>
+            Контроллер для управления оценками
+            </summary>
+        </member>
+        <member name="M:BackendApi.Controllers.GradeController.GetAll">
+            <summary>
+            Получить все оценки
+            </summary>
+            <remarks>
+            Возвращает список всех оценок в системе
+            
+            Пример ответа:
+            
+                GET /api/Grade
+                [
+                  {
+                    "id": 1,
+                    "submissionId": 1,
+                    "assignmentId": 1,
+                    "studentId": 3,
+                    "pointsEarned": 85,
+                    "maxPoints": 100,
+                    "feedback": "Хорошая работа",
+                    "gradedById": 2,
+                    "gradedAt": "2024-01-15T10:30:00Z",
+                    "createdAt": "2024-01-15T10:30:00Z"
+                  }
+                ]
+                
+            </remarks>
+            <returns>Список оценок</returns>
+            <response code="200">Успешное получение списка оценок</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.GradeController.GetById(System.Int32)">
+            <summary>
+            Получить оценку по ID
+            </summary>
+            <remarks>
+            Возвращает информацию о конкретной оценке
+            
+            Пример запроса:
+            
+                GET /api/Grade/1
+                
+            Пример ответа:
+            
+                {
+                  "id": 1,
+                  "submissionId": 1,
+                  "assignmentId": 1,
+                  "studentId": 3,
+                  "pointsEarned": 85,
+                  "maxPoints": 100,
+                  "feedback": "Хорошая работа",
+                  "gradedById": 2,
+                  "gradedAt": "2024-01-15T10:30:00Z",
+                  "createdAt": "2024-01-15T10:30:00Z"
+                }
+                
+            </remarks>
+            <param name="id">ID оценки</param>
+            <returns>Информация об оценке</returns>
+            <response code="200">Оценка найдена</response>
+            <response code="404">Оценка не найдена</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.GradeController.Create(Classroom.Contracts.Grade.CreateGradeRequest)">
+            <summary>
+            Создание новой оценки
+            </summary>
+            <remarks>
+            Создает новую оценку для отправленного задания.
+            Оценка может быть создана только для отправки, которая еще не оценена.
+            
+            Пример запроса:
+            
+                POST /api/Grade
+                {
+                  "submissionId": 1,
+                  "assignmentId": 1,
+                  "studentId": 3,
+                  "pointsEarned": 85,
+                  "maxPoints": 100,
+                  "feedback": "Хорошая работа, но можно лучше",
+                  "gradedById": 2
+                }
+                
+            </remarks>
+            <param name="request">Данные для создания оценки</param>
+            <returns>Созданная оценка</returns>
+            <response code="201">Оценка успешно создана</response>
+            <response code="400">Некорректные данные</response>
+            <response code="404">Отправка не найдена</response>
+            <response code="409">Отправка уже оценена</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.GradeController.Update(System.Int32,Classroom.Contracts.Grade.UpdateGradeRequest)">
+            <summary>
+            Обновление оценки
+            </summary>
+            <remarks>
+            Обновляет информацию о существующей оценке (например, изменяет баллы или комментарий)
+            
+            Пример запроса:
+            
+                PUT /api/Grade/1
+                {
+                  "pointsEarned": 90,
+                  "maxPoints": 100,
+                  "feedback": "Отличная работа!"
+                }
+                
+            </remarks>
+            <param name="id">ID оценки</param>
+            <param name="request">Обновленные данные оценки</param>
+            <returns>Результат обновления</returns>
+            <response code="200">Оценка успешно обновлена</response>
+            <response code="400">Некорректные данные</response>
+            <response code="404">Оценка не найдена</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.GradeController.Delete(System.Int32)">
+            <summary>
+            Удаление оценки
+            </summary>
+            <remarks>
+            Удаляет оценку из системы.
+            Внимание: это действие необратимо! После удаления оценку нельзя восстановить.
+            
+            Пример запроса:
+            
+                DELETE /api/Grade/1
+                
+            </remarks>
+            <param name="id">ID оценки для удаления</param>
+            <returns>Результат удаления</returns>
+            <response code="200">Оценка успешно удалена</response>
+            <response code="404">Оценка не найдена</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.GradeController.GetByStudent(System.Int32)">
+            <summary>
+            Получить оценки студента
+            </summary>
+            <remarks>
+            Возвращает все оценки указанного студента по всем курсам и заданиям
+            
+            Пример запроса:
+            
+                GET /api/Grade/student/3
+                
+            </remarks>
+            <param name="studentId">ID студента</param>
+            <returns>Список оценок студента</returns>
+            <response code="200">Успешное получение оценок</response>
+            <response code="400">Некорректный запрос</response>
+        </member>
+        <member name="M:BackendApi.Controllers.GradeController.GetByAssignment(System.Int32)">
+            <summary>
+            Получить оценки по заданию
+            </summary>
+            <remarks>
+            Возвращает все оценки для указанного задания
+            
+            Пример запроса:
+            
+                GET /api/Grade/assignment/1
+                
+            </remarks>
+            <param name="assignmentId">ID задания</param>
+            <returns>Список оценок по заданию</returns>
+            <response code="200">Успешное получение оценок</response>
+            <response code="400">Некорректный запрос</response>
+        </member>
+        <member name="M:BackendApi.Controllers.GradeController.GetByCourse(System.Int32)">
+            <summary>
+            Получить оценки по курсу
+            </summary>
+            <remarks>
+            Возвращает все оценки по всем заданиям указанного курса
+            
+            Пример запроса:
+            
+                GET /api/Grade/course/1
+                
+            </remarks>
+            <param name="courseId">ID курса</param>
+            <returns>Список оценок по курсу</returns>
+            <response code="200">Успешное получение оценок</response>
+            <response code="400">Некорректный запрос</response>
+        </member>
+        <member name="M:BackendApi.Controllers.GradeController.GetStudentAverage(System.Int32)">
+            <summary>
+            Получить средний балл студента
+            </summary>
+            <remarks>
+            Возвращает средний балл указанного студента по всем оцененным заданиям
+            
+            Пример запроса:
+            
+                GET /api/Grade/student/3/average
+                
+            Пример ответа:
+            
+                {
+                  "average": 87.5
+                }
+                
+            </remarks>
+            <param name="studentId">ID студента</param>
+            <returns>Средний балл студента</returns>
+            <response code="200">Успешное получение среднего балла</response>
+            <response code="400">Некорректный запрос</response>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:BackendApi.Controllers.GradeController.GetAssignmentStatistics(System.Int32)" -->
+        <member name="M:BackendApi.Controllers.GradeController.GetStudentGradesByCourse(System.Int32,System.Int32)">
+            <summary>
+            Получить оценки студента по курсу
+            </summary>
+            <remarks>
+            Возвращает все оценки указанного студента по конкретному курсу
+            
+            Пример запроса:
+            
+                GET /api/Grade/student/3/course/1
+                
+            </remarks>
+            <param name="studentId">ID студента</param>
+            <param name="courseId">ID курса</param>
+            <returns>Список оценок студента по курсу</returns>
+            <response code="200">Успешное получение оценок</response>
+            <response code="400">Некорректный запрос</response>
+        </member>
+        <member name="T:BackendApi.Controllers.SubmissionController">
+            <summary>
+            Контроллер для управления отправленными заданиями
+            </summary>
+        </member>
+        <member name="M:BackendApi.Controllers.SubmissionController.GetAll">
+            <summary>
+            Получить все отправленные задания
+            </summary>
+            <remarks>
+            Возвращает список всех отправленных заданий в системе
+            
+            Пример ответа:
+            
+                GET /api/Submission
+                [
+                  {
+                    "id": 1,
+                    "assignmentId": 1,
+                    "studentId": 3,
+                    "submissionText": "Решение задачи...",
+                    "submissionFileUrl": "https://example.com/file.pdf",
+                    "submissionFileName": "solution.pdf",
+                    "submittedAt": "2024-01-15T10:30:00Z",
+                    "status": "submitted",
+                    "lateSubmission": false
+                  }
+                ]
+                
+            </remarks>
+            <returns>Список отправленных заданий</returns>
+            <response code="200">Успешное получение списка отправленных заданий</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.SubmissionController.GetById(System.Int32)">
+            <summary>
+            Получить отправленное задание по ID
+            </summary>
+            <remarks>
+            Возвращает информацию о конкретном отправленном задании
+            
+            Пример запроса:
+            
+                GET /api/Submission/1
+                
+            Пример ответа:
+            
+                {
+                  "id": 1,
+                  "assignmentId": 1,
+                  "studentId": 3,
+                  "submissionText": "Решение задачи...",
+                  "submissionFileUrl": "https://example.com/file.pdf",
+                  "submissionFileName": "solution.pdf",
+                  "submittedAt": "2024-01-15T10:30:00Z",
+                  "status": "submitted",
+                  "lateSubmission": false
+                }
+                
+            </remarks>
+            <param name="id">ID отправленного задания</param>
+            <returns>Информация об отправленном задании</returns>
+            <response code="200">Отправленное задание найдено</response>
+            <response code="404">Отправленное задание не найдено</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.SubmissionController.GetByAssignment(System.Int32)">
+            <summary>
+            Получить отправленные задания по заданию
+            </summary>
+            <remarks>
+            Возвращает все отправленные задания для указанного задания
+            (полезно для преподавателей, чтобы посмотреть все решения одного задания)
+            
+            Пример запроса:
+            
+                GET /api/Submission/assignment/1
+                
+            </remarks>
+            <param name="assignmentId">ID задания</param>
+            <returns>Список отправленных заданий</returns>
+            <response code="200">Успешное получение отправленных заданий</response>
+            <response code="400">Некорректный запрос</response>
+        </member>
+        <member name="M:BackendApi.Controllers.SubmissionController.GetByStudent(System.Int32)">
+            <summary>
+            Получить отправленные задания студента
+            </summary>
+            <remarks>
+            Возвращает все отправленные задания указанного студента
+            
+            Пример запроса:
+            
+                GET /api/Submission/student/3
+                
+            </remarks>
+            <param name="studentId">ID студента</param>
+            <returns>Список отправленных заданий студента</returns>
+            <response code="200">Успешное получение отправленных заданий</response>
+            <response code="400">Некорректный запрос</response>
+        </member>
+        <member name="M:BackendApi.Controllers.SubmissionController.GradeSubmission(System.Int32,Classroom.Contracts.Submission.GradeSubmissionRequest)">
+            <summary>
+            Оценить отправленное задание
+            </summary>
+            <remarks>
+            Выставляет оценку за отправленное задание.
+            Только преподаватель курса может оценивать задания.
+            
+            Пример запроса:
+            
+                PUT /api/Submission/1/grade
+                {
+                  "pointsEarned": 85,
+                  "maxPoints": 100,
+                  "feedback": "Хорошая работа, но можно было более подробно раскрыть тему",
+                  "gradedById": 2
+                }
+                
+            Пример ответа:
+            
+                {
+                  "id": 1,
+                  "submissionId": 1,
+                  "assignmentId": 1,
+                  "studentId": 3,
+                  "pointsEarned": 85,
+                  "maxPoints": 100,
+                  "feedback": "Хорошая работа...",
+                  "gradedBy": 2,
+                  "gradedAt": "2024-01-15T10:30:00Z"
+                }
+                
+            </remarks>
+            <param name="id">ID отправленного задания</param>
+            <param name="request">Данные для оценки</param>
+            <returns>Созданная оценка</returns>
+            <response code="200">Задание успешно оценено</response>
+            <response code="400">Некорректные данные</response>
+            <response code="404">Отправленное задание не найдено</response>
+            <response code="409">Задание уже оценено</response>
+            <response code="403">Нет прав для оценки задания</response>
+        </member>
+        <member name="M:BackendApi.Controllers.SubmissionController.GetGrade(System.Int32)">
+            <summary>
+            Получить оценку отправленного задания
+            </summary>
+            <remarks>
+            Возвращает оценку для указанного отправленного задания.
+            Если задание еще не оценено, возвращает 404.
+            
+            Пример запроса:
+            
+                GET /api/Submission/1/grade
+                
+            Пример ответа:
+            
+                {
+                  "id": 1,
+                  "submissionId": 1,
+                  "assignmentId": 1,
+                  "studentId": 3,
+                  "pointsEarned": 85,
+                  "maxPoints": 100,
+                  "feedback": "Хорошая работа",
+                  "gradedBy": 2,
+                  "gradedAt": "2024-01-15T10:30:00Z"
+                }
+                
+            </remarks>
+            <param name="id">ID отправленного задания</param>
+            <returns>Оценка задания</returns>
+            <response code="200">Оценка найдена</response>
+            <response code="404">Оценка не найдена (задание не оценено)</response>
+        </member>
+        <member name="M:BackendApi.Controllers.SubmissionController.GetByStudentAndCourse(System.Int32,System.Int32)">
+            <summary>
+            Получить отправленные задания студента по курсу
+            </summary>
+            <remarks>
+            Возвращает все отправленные задания указанного студента по конкретному курсу
+            
+            Пример запроса:
+            
+                GET /api/Submission/student/3/course/1
+                
+            </remarks>
+            <param name="studentId">ID студента</param>
+            <param name="courseId">ID курса</param>
+            <returns>Список отправленных заданий студента по курсу</returns>
+            <response code="200">Успешное получение отправленных заданий</response>
+            <response code="400">Некорректный запрос</response>
+        </member>
+        <member name="M:BackendApi.Controllers.SubmissionController.GetSubmissionStats(System.Int32)">
+            <summary>
+            Получить статистику по отправленным заданиям
+            </summary>
+            <remarks>
+            Возвращает статистическую информацию по отправленным заданиям для указанного задания
+            
+            Пример запроса:
+            
+                GET /api/Submission/assignment/1/stats
+                
+            Пример ответа:
+            
+                {
+                  "totalSubmissions": 25,
+                  "gradedSubmissions": 20,
+                  "ungradedSubmissions": 5,
+                  "lateSubmissions": 3,
+                  "onTimeSubmissions": 22
+                }
+                
+            </remarks>
+            <param name="assignmentId">ID задания</param>
+            <returns>Статистика отправленных заданий</returns>
+            <response code="200">Успешное получение статистики</response>
+            <response code="400">Некорректный запрос</response>
+        </member>
+        <member name="M:BackendApi.Controllers.UserController.GetAll">
+            <summary>
+            Получить всех пользователей
+            </summary>
+            <remarks>
+            Возвращает список всех пользователей системы
+            
+            Пример ответа:
+            
+                GET /api/User
+                [
+                  {
+                    "id": 1,
+                    "email": "student@example.com",
+                    "firstName": "Иван",
+                    "lastName": "Иванов",
+                    "role": "student",
+                    "avatarUrl": null,
+                    "isActive": true,
+                    "createdAt": "2024-01-15T10:30:00Z"
+                  }
+                ]
+                
+            </remarks>
+            <returns>Список пользователей</returns>
+            <response code="200">Успешное получение списка пользователей</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.UserController.GetById(System.Int32)">
+            <summary>
+            Получить пользователя по ID
+            </summary>
+            <remarks>
+            Возвращает информацию о конкретном пользователе
+            
+            Пример запроса:
+            
+                GET /api/User/1
+                
+            Пример ответа:
+            
+                {
+                  "id": 1,
+                  "email": "student@example.com",
+                  "firstName": "Иван",
+                  "lastName": "Иванов",
+                  "role": "student",
+                  "avatarUrl": null,
+                  "isActive": true,
+                  "createdAt": "2024-01-15T10:30:00Z"
+                }
+                
+            </remarks>
+            <param name="id">ID пользователя</param>
+            <returns>Информация о пользователе</returns>
+            <response code="200">Пользователь найден</response>
+            <response code="404">Пользователь не найден</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.UserController.Add(Classroom.Contracts.User.CreateUserRequest)">
+            <summary>
+            Создание нового пользователя
+            </summary>
+            <remarks>
+            Создает нового пользователя в системе. Роль может быть: student, teacher, admin
+            
+            Пример запроса:
+            
+                POST /api/User
+                {
+                  "email": "newuser@example.com",
+                  "password": "SecurePassword123!",
+                  "firstName": "Иван",
+                  "lastName": "Иванов",
+                  "role": "student",
+                  "avatarUrl": "https://example.com/avatar.jpg"
+                }
+                
+            </remarks>
+            <param name="request">Данные для создания пользователя</param>
+            <returns>Результат создания</returns>
+            <response code="200">Пользователь успешно создан</response>
+            <response code="400">Некорректные данные</response>
+            <response code="409">Пользователь с таким email уже существует</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.UserController.Update(System.Int32,Classroom.Contracts.User.UpdateUserRequest)">
+            <summary>
+            Обновление данных пользователя
+            </summary>
+            <remarks>
+            Обновляет информацию о существующем пользователе
+            
+            Пример запроса:
+            
+                PUT /api/User/1
+                {
+                  "id": 1,
+                  "email": "updated@example.com",
+                  "firstName": "Петр",
+                  "lastName": "Петров",
+                  "role": "teacher",
+                  "avatarUrl": "https://example.com/new-avatar.jpg",
+                  "isActive": true
+                }
+                
+            </remarks>
+            <param name="id">ID пользователя</param>
+            <param name="request">Обновленные данные пользователя</param>
+            <returns>Результат обновления</returns>
+            <response code="200">Пользователь успешно обновлен</response>
+            <response code="400">Некорректные данные</response>
+            <response code="404">Пользователь не найден</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.UserController.Delete(System.Int32)">
+            <summary>
+            Удаление пользователя
+            </summary>
+            <remarks>
+            Удаляет пользователя из системы. 
+            Внимание: это действие необратимо!
+            
+            Пример запроса:
+            
+                DELETE /api/User/1
+                
+            </remarks>
+            <param name="id">ID пользователя для удаления</param>
+            <returns>Результат удаления</returns>
+            <response code="200">Пользователь успешно удален</response>
+            <response code="404">Пользователь не найден</response>
+            <response code="500">Ошибка сервера</response>
+        </member>
+        <member name="M:BackendApi.Controllers.UserController.SearchByEmail(System.String)">
+            <summary>
+            Поиск пользователей по email
+            </summary>
+            <remarks>
+            Ищет пользователей по части email адреса
+            
+            Пример запроса:
+            
+                GET /api/User/search/example.com
+                
+            </remarks>
+            <param name="email">Часть email для поиска</param>
+            <returns>Список найденных пользователей</returns>
+            <response code="200">Успешный поиск</response>
+            <response code="400">Некорректный запрос</response>
+        </member>
+        <member name="M:BackendApi.Controllers.UserController.GetByRole(System.String)">
+            <summary>
+            Получить пользователей по роли
+            </summary>
+            <remarks>
+            Возвращает всех пользователей с указанной ролью (student, teacher, admin)
+            
+            Пример запроса:
+            
+                GET /api/User/role/student
+                
+            </remarks>
+            <param name="role">Роль пользователей</param>
+            <returns>Список пользователей с указанной ролью</returns>
+        </member>
+    </members>
+</doc>
